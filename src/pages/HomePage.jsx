@@ -102,15 +102,15 @@ export default function HomePage() {
               type="button"
               onClick={() =>
                 setPreviewItem({
-                  image: '/assets/img/samples/web-landing-sample.jpg',
+                  image: '/assets/img/studio/studio-3d-website.jpg',
                   title: 'Flagship 3D & MERN Web Architecture',
                   desc: 'Custom 3D interactive hero scenes, MERN backend APIs & high-conversion layouts.'
                 })
               }
             >
               <img
-                src="/assets/img/samples/web-landing-sample.jpg"
-                alt="Responsive 3D website showcase by Mayank Bhandari"
+                src="/assets/img/studio/studio-3d-website.jpg"
+                alt="Interactive 3D studio website showcase by The Digital Pulse MB"
               />
               <span className="work-zoom-pill">Zoom Preview</span>
             </button>

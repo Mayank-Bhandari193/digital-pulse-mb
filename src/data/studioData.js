@@ -72,7 +72,7 @@ export const ENGINEERING_PROJECTS = [
     summary:
       'Interactive 3D particle canvas, draggable 3D studio cube, 3D page-flip Photo Album demo, Express + MongoDB REST API & live bundle estimator deployed on Vercel.',
     stack: ['MongoDB', 'Express.js', 'React 19', 'Node.js', '3D Canvas/CSS', 'Vercel'],
-    image: '/assets/img/samples/web-landing-sample.jpg',
+    image: '/assets/img/studio/studio-3d-website.jpg',
     highlight: 'Flagship 3D Studio'
   },
   {
@@ -94,7 +94,7 @@ export const ENGINEERING_PROJECTS = [
     summary:
       'Multi-section organization web platform with dynamic initiative galleries, content management dashboard, and responsive layouts built for real-world deployment.',
     stack: ['React', 'Next.js', 'Admin CMS', 'Responsive UI', 'Vercel'],
-    image: '/assets/img/samples/sparroweye-website.jpg',
+    image: '/assets/img/studio/studio-mern-cms.jpg',
     highlight: 'Production CMS Build'
   },
   {
@@ -105,7 +105,7 @@ export const ENGINEERING_PROJECTS = [
     summary:
       'Full-stack MERN web application implementing RESTful CRUD APIs, MongoDB schemas, modular React UI components, and clean client-server separation.',
     stack: ['MongoDB', 'Express.js', 'React', 'Node.js', 'REST API'],
-    image: '/assets/img/samples/sparroweye-redesign.jpg',
+    image: '/assets/img/samples/web-landing-sample.jpg',
     highlight: 'MERN Architecture'
   }
 ];
@@ -113,90 +113,90 @@ export const ENGINEERING_PROJECTS = [
 export const ALBUM_PAGES = [
   {
     chapter: 'Page 01 · Flagship 3D Web',
-    title: '3D Brand & Studio Experiences',
-    caption: 'Interactive landing pages, 3D motion hero scenes & high-conversion layouts engineered for modern founders.',
+    title: '3D Interactive Brand Experiences',
+    caption: 'Bespoke 3D WebGL scenes, interactive hero showcases & conversion-focused architecture.',
     tag: '₹1,00,000 Flagship 3D',
-    image: '/assets/img/samples/web-landing-sample.jpg'
+    image: '/assets/img/studio/studio-3d-website.jpg'
   },
   {
-    chapter: 'Page 02 · MERN Platforms',
-    title: 'Full-Stack Dashboards & SaaS',
-    caption: 'Clean analytics dashboards, MongoDB + Express APIs & scalable web apps deployed on Vercel.',
+    chapter: 'Page 02 · 3D Photo Album',
+    title: 'Interactive Digital Flipbook Albums',
+    caption: 'Shareable 5 / 10 / 15-page 3D albums with QR code links, chapter tabs & background music.',
+    tag: '₹2,499 – ₹6,999',
+    image: '/assets/img/studio/studio-photo-album.jpg'
+  },
+  {
+    chapter: 'Page 03 · MERN Platforms',
+    title: 'Full-Stack CMS & SaaS Dashboards',
+    caption: 'MongoDB, Express, React & Node.js platforms engineered with protected admin portals.',
     tag: '₹49,999 MERN Build',
-    image: '/assets/img/samples/web-apps-sample.jpg'
+    image: '/assets/img/studio/studio-mern-cms.jpg'
   },
   {
-    chapter: 'Page 03 · Product Studio',
-    title: 'E-Commerce Catalog Retouching',
-    caption: 'Studio lighting, pure background cutouts & marketplace polish for Amazon, Flipkart and D2C brands.',
-    tag: '₹749+/Wk',
-    image: '/assets/img/samples/prod-headphones-after.jpg'
+    chapter: 'Page 04 · Brand Identity',
+    title: 'Advanced 5 & 10-Concept Logo Kits',
+    caption: 'Vector monograms, dark/light stationery lockups, color palettes & typography guides.',
+    tag: '₹3,999 / ₹6,999',
+    image: '/assets/img/studio/studio-logo-kit.jpg'
   },
   {
-    chapter: 'Page 04 · Luxury Watch',
-    title: 'Sharp Detail & Glare Control',
-    caption: 'Crisp product framing built for interactive 3D lookbooks and 5/10/15-page digital photo albums.',
-    tag: '5 / 10 / 15 Page Album',
-    image: '/assets/img/samples/prod-watch-after.jpg'
+    chapter: 'Page 05 · AI Reels & Motion',
+    title: '9:16 Vertical Kinetic Video Packs',
+    caption: 'Scroll-stopping AI Reels & 3D motion shorts crafted with hooks, voice & beat-synced edits.',
+    tag: '₹799+/Wk',
+    image: '/assets/img/studio/studio-ai-reels.jpg'
   },
   {
-    chapter: 'Page 05 · 3D Brand Growth',
-    title: 'Sparrow Eye Digital Strategy',
-    caption: 'High-impact 3D promotional visuals, web engineering & SEO roadmaps crafted for business growth.',
-    tag: 'SEO + Creative',
-    image: '/assets/img/samples/sparroweye-road.jpg'
-  },
-  {
-    chapter: 'Page 06 · Client Web Design',
-    title: 'Responsive Multi-Page Systems',
-    caption: 'Custom business websites engineered around speed, mobile conversion & direct lead capture.',
-    tag: '₹14,999+ Websites',
-    image: '/assets/img/samples/sparroweye-website.jpg'
+    chapter: 'Page 06 · SEO & Catalog',
+    title: 'Search Growth & Product Retouching',
+    caption: 'Keyword-researched SEO schedules paired with clean studio product cutouts.',
+    tag: 'SEO ₹999+/Wk',
+    image: '/assets/img/studio/studio-seo-growth.jpg'
   }
 ];
 
 export const CREATIVE_SAMPLES = [
   {
-    id: 'sample-sparrow-road',
+    id: 'studio-3d-showcase',
     category: 'branding',
-    title: 'Sparrow Eye — 3D Digital Growth Campaign',
-    desc: 'High-contrast 3D promotional visual highlighting web development, SEO & app engineering.',
-    image: '/assets/img/samples/sparroweye-road.jpg'
+    title: '3D Animation Website Architecture',
+    desc: 'Custom glassmorphic 3D web stages, particle depth fields & high-conversion brand storytelling.',
+    image: '/assets/img/studio/studio-3d-website.jpg'
   },
   {
-    id: 'sample-sparrow-web',
+    id: 'studio-album-showcase',
     category: 'branding',
-    title: 'Custom Website Showcase Creative',
-    desc: 'Clean multi-device website presentation banner designed for B2B client pitches.',
-    image: '/assets/img/samples/sparroweye-website.jpg'
+    title: '3D Digital Photo Album (5 / 10 / 15 Pages)',
+    desc: 'Luxury online 3D flipbook album with QR sharing & mobile swipe for events and brand lookbooks.',
+    image: '/assets/img/studio/studio-photo-album.jpg'
   },
   {
-    id: 'sample-doctornest',
+    id: 'studio-logo-showcase',
+    category: 'branding',
+    title: 'Advanced Logo & Brand Identity Kit',
+    desc: '5-Set & 10-Set custom vector monogram systems with dark luxury stationery mockups.',
+    image: '/assets/img/studio/studio-logo-kit.jpg'
+  },
+  {
+    id: 'studio-reels-showcase',
     category: 'posts',
-    title: 'DoctorNest Healthcare Brand Layout',
-    desc: 'Clean healthcare visual & print-ready prescription layout built for clinical trust.',
-    image: '/assets/img/samples/doctornest-flyer.jpg'
+    title: 'AI Reels & 3D Vertical Motion',
+    desc: 'High-retention 9:16 vertical Reels & Shorts engineered for Instagram, YouTube & WhatsApp.',
+    image: '/assets/img/studio/studio-ai-reels.jpg'
   },
   {
-    id: 'sample-itec-dm',
+    id: 'studio-seo-showcase',
     category: 'posts',
-    title: 'ITEC Digital Marketing Course Creative',
-    desc: 'Course enrollment banner with structured hierarchy and strong call-to-action.',
-    image: '/assets/img/samples/itec-master-dm.jpg'
+    title: 'SEO Strategy & Weekly Growth Analytics',
+    desc: 'Search-intent titles, descriptions, hashtag clusters & weekly publishing roadmaps.',
+    image: '/assets/img/studio/studio-seo-growth.jpg'
   },
   {
-    id: 'sample-itec-vfx',
-    category: 'posts',
-    title: 'Video Editing, VFX & Animation Creative',
-    desc: 'Dynamic visual layout showcasing motion reels, VFX & creative production.',
-    image: '/assets/img/samples/itec-video-vfx.jpg'
-  },
-  {
-    id: 'sample-prime-laptops',
+    id: 'studio-catalog-showcase',
     category: 'catalog',
-    title: 'Prime Computers Hardware Showcase',
-    desc: 'Tech retail banner designed for local & social promotions with crisp product cutouts.',
-    image: '/assets/img/samples/prime-laptops.jpg'
+    title: 'E-Commerce Product Studio Retouching',
+    desc: 'Clean background cutouts, studio shadow polish & marketplace-ready catalog sets.',
+    image: '/assets/img/samples/prod-headphones-after.jpg'
   }
 ];
 
