@@ -2,7 +2,7 @@
 
 Built by **Mayank Bhandari** (MCA, Full-Stack MERN Developer & Creative Lead — New Delhi, India).
 
-A clean, modular **MERN Stack** (MongoDB, Express.js, React, Node.js) web application engineered for **Vercel** serverless deployment, featuring a portfolio showcase, interactive service & website pricing estimator, before/after product editing sliders, and MongoDB-backed inquiry & career portals.
+A clean, modular **MERN Stack** (MongoDB, Express.js, React, Node.js) web application engineered for **Vercel** serverless deployment, featuring a 3D interactive showcase, 3D photo album demo, pricing estimator, locked project code access, and MongoDB-backed inquiry portal.
 
 ## Tech Stack
 
@@ -25,13 +25,13 @@ A clean, modular **MERN Stack** (MongoDB, Express.js, React, Node.js) web applic
 │   ├── dev.js                   # Local API server (port 5000)
 │   ├── config/db.js             # Cached Mongoose connector
 │   ├── data/catalog.js          # Shared service & website package catalog
-│   ├── models/                  # Inquiry & CareerApplication Mongoose schemas
-│   ├── routes/                  # /api/health, /api/packages, /api/inquiries, /api/careers
+│   ├── models/                  # Inquiry Mongoose schema
+│   ├── routes/                  # /api/health, /api/packages, /api/inquiries, /api/projects
 │   └── utils/storage.js         # Validation & fallback storage helpers
 ├── src/
-│   ├── components/              # Reusable UI components
-│   ├── data/studioData.js       # Portfolio, resume timeline & FAQ data
-│   ├── pages/                   # Home, Projects, Services, About, Photoshoot, Career, Contact
+│   ├── components/              # Reusable UI & 3D components
+│   ├── data/studioData.js       # Portfolio, timeline & FAQ data
+│   ├── pages/                   # Home, Projects, Services, About, Photoshoot, Contact
 │   ├── styles/global.css        # Responsive design system
 │   ├── App.jsx
 │   └── main.jsx
@@ -61,8 +61,7 @@ A clean, modular **MERN Stack** (MongoDB, Express.js, React, Node.js) web applic
 - `GET /api/packages` — Service and website pricing catalog
 - `POST /api/inquiries` — Submit a client project brief
 - `GET /api/inquiries` — Admin-only (`x-admin-pin` header) lead listing
-- `POST /api/careers` — Submit a 2 hr/day fresher/intern application
-- `GET /api/careers` — Admin-only (`x-admin-pin` header) applicant vault
+- `POST /api/projects/unlock` — Verify passcode to reveal protected project repo links
 
 ## Deploying on Vercel
 

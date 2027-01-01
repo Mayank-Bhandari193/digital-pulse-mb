@@ -4,7 +4,6 @@ export const PACKAGE_CATALOG = {
     founder: 'Mayank Bhandari',
     workModel: 'Freelancer & Full-Stack 3D Studio · 1–2 Hours/Day Sprint Model',
     whatsappClient: '919354745077',
-    whatsappHiring: '919818939914',
     whatsappPhotoshoot: '919810688624',
     email: 'thedigitalpulsemb@gmail.com'
   },

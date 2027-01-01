@@ -9,7 +9,6 @@ const NAV_ITEMS = [
   { to: '/services', label: 'Services' },
   { to: '/about', label: 'About' },
   { to: '/photoshoot', label: 'Photoshoot' },
-  { to: '/career', label: 'Career' },
   { to: '/contact', label: 'Contact' }
 ];
 

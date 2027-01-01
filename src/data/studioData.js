@@ -10,7 +10,6 @@ export const STUDIO_INFO = {
   phoneDisplay: '9818939914',
   waClientNumber: '919354745077',
   waClientDisplay: '+91 9354745077',
-  waHiringNumber: '919818939914',
   waPhotoshootNumber: '919810688624',
   photoshootDisplay: '098106 88624',
   email: 'thedigitalpulsemb@gmail.com',

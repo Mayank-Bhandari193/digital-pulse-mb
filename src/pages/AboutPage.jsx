@@ -82,7 +82,7 @@ export default function AboutPage() {
               <li><span>Postgraduate</span><strong>MCA · Jain University</strong></li>
               <li><span>Undergraduate</span><strong>BCA · IITM, GGSIPU</strong></li>
               <li><span>Location</span><strong>{STUDIO_INFO.location}</strong></li>
-              <li><span>Call / Hiring</span><strong>{STUDIO_INFO.phoneCall}</strong></li>
+              <li><span>Call Desk</span><strong>{STUDIO_INFO.phoneCall}</strong></li>
               <li><span>WhatsApp Desk</span><strong>{STUDIO_INFO.waClientDisplay}</strong></li>
             </ul>
 

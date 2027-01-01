@@ -58,7 +58,6 @@ export default function Footer() {
               <li><Link to="/services">Services &amp; Pricing</Link></li>
               <li><Link to="/about">About Mayank</Link></li>
               <li><Link to="/photoshoot">Photoshoot</Link></li>
-              <li><Link to="/career">Career (2 Hr/Day)</Link></li>
               <li><Link to="/contact">Contact</Link></li>
             </ul>
           </div>

@@ -9,7 +9,6 @@ import ProjectsPage from './pages/ProjectsPage';
 import ServicesPage from './pages/ServicesPage';
 import AboutPage from './pages/AboutPage';
 import PhotoshootPage from './pages/PhotoshootPage';
-import CareerPage from './pages/CareerPage';
 import ContactPage from './pages/ContactPage';
 
 function ScrollToTop() {
@@ -42,7 +41,6 @@ export default function App() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/photoshoot" element={<PhotoshootPage />} />
-          <Route path="/career" element={<CareerPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>

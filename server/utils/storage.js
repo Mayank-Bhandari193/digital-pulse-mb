@@ -4,8 +4,7 @@
  */
 
 const memoryStore = globalThis.__digitalPulseMemoryStore || {
-  inquiries: [],
-  careers: []
+  inquiries: []
 };
 globalThis.__digitalPulseMemoryStore = memoryStore;
 

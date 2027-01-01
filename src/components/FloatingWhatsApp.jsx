@@ -13,10 +13,6 @@ export default function FloatingWhatsApp() {
     targetNumber = STUDIO_INFO.waPhotoshootNumber;
     label = `WhatsApp ${STUDIO_INFO.photoshootDisplay}`;
     text = 'Hi! I want to inquire about Photoshoot & Core Video Production Services.';
-  } else if (pathname === '/career') {
-    targetNumber = STUDIO_INFO.waHiringNumber;
-    label = `Career WA ${STUDIO_INFO.phoneDisplay}`;
-    text = 'Hi Mayank! I am applying for the 2 hr/day weekly stipend opportunity at The Digital Pulse MB.';
   }
 
   return (
