@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { CREATIVE_SAMPLES, ENGINEERING_PROJECTS } from '../data/studioData';
 import SectionHeader from '../components/SectionHeader';
 import ProjectCard from '../components/ProjectCard';
+import PhotoAlbum3D from '../components/PhotoAlbum3D';
 import LightboxModal from '../components/LightboxModal';
 
 export default function ProjectsPage() {
@@ -25,19 +26,32 @@ export default function ProjectsPage() {
       <section className="page-hero">
         <div className="container">
           <div className="breadcrumb">
-            <Link to="/">Home</Link> <span>/</span> <span>Projects &amp; Portfolio</span>
+            <Link to="/">Home</Link> <span>/</span> <span>Projects &amp; 3D Album</span>
           </div>
           <span className="eyebrow">Shipped Work · GitHub &amp; Vercel</span>
           <h1>
-            Engineering &amp; <span className="text-gradient">Creative Portfolio</span>
+            3D Experiences, <span className="text-gradient">MERN &amp; Creative Portfolio</span>
           </h1>
           <p>
-            A curated look at Mayank Bhandari’s MERN Stack, Next.js &amp; AI full-stack builds alongside real client posters, social creatives, and brand systems.
+            Explore Mayank Bhandari’s interactive 3D Photo Album demo, full-stack MERN/Next.js applications, and real client brand creatives.
           </p>
         </div>
       </section>
 
       <section className="section">
+        <div className="container">
+          <SectionHeader
+            eyebrow="Interactive Demo"
+            gold
+            center
+            title="3D Digital Photo Album Showcase"
+            subtitle="Experience our ₹2,499+ interactive 3D flipbook album — customizable for weddings, events, and brand lookbooks."
+          />
+          <PhotoAlbum3D onInspect={setPreviewItem} />
+        </div>
+      </section>
+
+      <section className="section section--surface">
         <div className="container">
           <div className="filter-bar">
             <SectionHeader
@@ -76,7 +90,7 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      <section className="section section--surface">
+      <section className="section">
         <div className="container">
           <div className="filter-bar">
             <SectionHeader

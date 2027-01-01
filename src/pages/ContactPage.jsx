@@ -4,14 +4,15 @@ import { Linkedin, Mail, MessageCircle, Phone } from 'lucide-react';
 import { STUDIO_INFO, buildWhatsAppLink } from '../data/studioData';
 
 const QUICK_CHIPS = [
+  { service: 'Website Design, GMB & SEO Setup', plan: '3D Animation Website (₹1,00,000)', label: '3D Website ₹1,00,000' },
+  { service: 'Interactive 3D Digital Photo Album', plan: 'Essential Album (25 Photos · 3D Flip) (₹2,499 /Album)', label: '3D Photo Album ₹2,499' },
+  { service: 'Creative Add-Ons — E-Invites, QR Menu & Lookbooks', plan: 'Digital E-Invite / Motion Card (₹999 /Invite)', label: 'E-Invite ₹999' },
+  { service: 'Creative Add-Ons — E-Invites, QR Menu & Lookbooks', plan: 'Smart QR Digital Menu / Bio Card (₹1,999 /Set)', label: 'QR Menu ₹1,999' },
   { service: 'Website Design, GMB & SEO Setup', plan: '1 Page Website (₹5,999)', label: '1 Page Web ₹5,999' },
   { service: 'Website Design, GMB & SEO Setup', plan: '3 Page Website (₹8,499)', label: '3 Page Web ₹8,499' },
-  { service: 'Website Design, GMB & SEO Setup', plan: '5 Page Dynamic / MERN Website (₹11,499)', label: '5 Page MERN ₹11,499' },
+  { service: 'Website Design, GMB & SEO Setup', plan: '5 Page Dynamic MERN Website (₹11,499)', label: '5 Page MERN ₹11,499' },
   { service: 'Graphic Design — Weekly Social Media Posts', plan: '3 Posts / Week (₹449 /Week)', label: '3 Posts ₹449/Wk' },
-  { service: 'AI Reels & Video Creation — Weekly Retainer Packs', plan: '1 AI Reel / Week (₹699 /Week)', label: '1 AI Reel ₹699/Wk' },
-  { service: 'Image & Product Image Editing — Weekly Catalog Sets', plan: '5 Images / Week (₹749 /Week)', label: '5 Images ₹749/Wk' },
-  { service: 'Content SEO & Weekly Schedule — Title, Description & Hashtags', plan: '3 Content Sets / Week (₹849 /Week)', label: '3 SEO Sets ₹849/Wk' },
-  { service: 'Logo Sets (10 / 20 / 30 Concept Set)', plan: '10 Logo Set (₹1,499 /Set)', label: '10 Logo Set ₹1,499' }
+  { service: 'AI Reels & 3D Motion Shorts — Weekly Retainers', plan: '1 AI Reel / Week (₹699 /Week)', label: '1 AI Reel ₹699/Wk' }
 ];
 
 export default function ContactPage() {
@@ -116,7 +117,7 @@ export default function ContactPage() {
               <div>
                 <h2 style={{ fontSize: '1.12rem', marginBottom: '0.2rem' }}>WhatsApp Desk</h2>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginBottom: '0.6rem' }}>
-                  Share logos, website briefs, or weekly package requests instantly.
+                  Book 3D Websites (₹1,00,000), 3D Photo Albums (₹2,499+), or weekly creative packs.
                 </p>
                 <a
                   className="btn btn--whatsapp btn--sm"
@@ -154,7 +155,7 @@ export default function ContactPage() {
 
           <div className="contact-form-card">
             <span className="eyebrow eyebrow--gold">Book a Service Plan</span>
-            <h2 style={{ fontSize: '1.6rem', margin: '0.75rem 0 0.4rem' }}>Quick Service &amp; MERN Project Booking</h2>
+            <h2 style={{ fontSize: '1.6rem', margin: '0.75rem 0 0.4rem' }}>Quick 3D Web, Album &amp; Studio Booking</h2>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '0.95rem' }}>
               Tap a quick chip to select a plan, save via Express/MongoDB API, and open WhatsApp.
             </p>
@@ -220,9 +221,11 @@ export default function ContactPage() {
                     onChange={(e) => setForm({ ...form, service: e.target.value })}
                   >
                     <option value="">Choose a service...</option>
-                    <option value="Website Design, GMB & SEO Setup">Website Design (₹5,999–₹11,499) / MERN Build</option>
+                    <option value="Website Design, GMB & SEO Setup">3D Website (₹1,00,000) / MERN Websites (₹5,999–₹11,499)</option>
+                    <option value="Interactive 3D Digital Photo Album">Interactive 3D Digital Photo Album (₹2,499–₹8,999)</option>
+                    <option value="Creative Add-Ons — E-Invites, QR Menu & Lookbooks">Creative Add-Ons — E-Invites, QR Menu &amp; Lookbooks (₹999+)</option>
                     <option value="Graphic Design — Weekly Social Media Posts">Graphic Design — Weekly Posts (₹449–₹899/Wk)</option>
-                    <option value="AI Reels & Video Creation — Weekly Retainer Packs">AI Reels &amp; Video Creation (₹699–₹1,899/Wk)</option>
+                    <option value="AI Reels & 3D Motion Shorts — Weekly Retainers">AI Reels &amp; 3D Motion Shorts (₹699–₹1,899/Wk)</option>
                     <option value="Image & Product Image Editing — Weekly Catalog Sets">Product Image Editing (₹749–₹1,899/Wk)</option>
                     <option value="Content SEO & Weekly Schedule — Title, Description & Hashtags">Content SEO &amp; Weekly Schedule (₹849–₹1,849/Wk)</option>
                     <option value="Logo Sets (10 / 20 / 30 Concept Set)">Logo Sets (₹1,499–₹3,199)</option>
@@ -237,7 +240,7 @@ export default function ContactPage() {
                     className="form-control"
                     value={form.plan}
                     onChange={(e) => setForm({ ...form, plan: e.target.value })}
-                    placeholder="e.g., 3 Page Website (₹8,499) or 3 Posts / Week (₹449)"
+                    placeholder="e.g., 3D Animation Website (₹1,00,000) or 3D Photo Album (₹2,499)"
                   />
                 </div>
 
@@ -261,7 +264,7 @@ export default function ContactPage() {
                     rows={4}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    placeholder="Share your goals, timeline, or custom requirements..."
+                    placeholder="Share your goals, photo count, 3D animations, or custom requirements..."
                   />
                 </div>
 

@@ -2,13 +2,45 @@ export const PACKAGE_CATALOG = {
   studio: {
     brand: 'The Digital Pulse MB',
     founder: 'Mayank Bhandari',
-    workModel: 'Freelancer Only · 1–2 Hours/Day Per Client Requirement',
+    workModel: 'Freelancer & Full-Stack 3D Studio · 1–2 Hours/Day Sprint Model',
     whatsappClient: '919354745077',
     whatsappHiring: '919818939914',
     whatsappPhotoshoot: '919810688624',
     email: 'thedigitalpulsemb@gmail.com'
   },
   weeklyPackages: [
+    {
+      id: 'photo-album-3d',
+      category: 'creativity',
+      title: 'Interactive 3D Digital Photo Album',
+      tag: 'High-Margin Special',
+      startingPrice: 2499,
+      unit: '/Album',
+      description:
+        'Shareable 3D page-flip digital photo album hosted online with QR code, chapter tabs, background music & mobile swipe — ideal for weddings, events & brand lookbooks.',
+      tiers: [
+        { label: 'Essential Album (25 Photos · 3D Flip)', price: 2499, display: '₹2,499 /Album' },
+        { label: 'Signature Album (60 Photos · Music + Chapters)', price: 4999, display: '₹4,999 /Album' },
+        { label: 'Luxury Event Album (120+ Photos · Custom Domain)', price: 8999, display: '₹8,999 /Album' }
+      ],
+      note: 'Hosted live with QR link · Profitable studio craft · Urgent rush (+25%) applicable.'
+    },
+    {
+      id: 'creative-addons',
+      category: 'creativity',
+      title: 'Creative Add-Ons — E-Invites, QR Menu & Lookbooks',
+      tag: 'Minimum Profitable',
+      startingPrice: 999,
+      unit: '/Pack',
+      description:
+        'Smart digital creations built for quick client turnaround and high ROI: animated 3D E-Invites, interactive QR menus/bio-cards, YouTube thumbnail packs & carousels.',
+      tiers: [
+        { label: 'Digital E-Invite / Motion Card', price: 999, display: '₹999 /Invite' },
+        { label: 'Smart QR Digital Menu / Bio Card', price: 1999, display: '₹1,999 /Set' },
+        { label: '3D Product Lookbook Showcase', price: 14999, display: '₹14,999 /Build' }
+      ],
+      note: 'Clean minimum pricing with dedicated QA · Urgent priority (+25%) applicable.'
+    },
     {
       id: 'graphic-design',
       category: 'posts',
@@ -17,7 +49,7 @@ export const PACKAGE_CATALOG = {
       startingPrice: 449,
       unit: '/Week',
       description:
-        'Custom branded creatives for Instagram, Facebook, LinkedIn & WhatsApp with dedicated 1–2 hr/day studio delivery.',
+        'Custom branded creatives for Instagram, Facebook, LinkedIn & WhatsApp with dedicated studio delivery.',
       tiers: [
         { label: '3 Posts / Week', price: 449, display: '₹449 /Week' },
         { label: '5 Posts / Week', price: 699, display: '₹699 /Week' },
@@ -28,12 +60,12 @@ export const PACKAGE_CATALOG = {
     {
       id: 'ai-reels',
       category: 'reels',
-      title: 'AI Reels & Video Creation — Weekly Retainer Packs',
+      title: 'AI Reels & 3D Motion Shorts — Weekly Retainers',
       tag: 'Urgent Charge Applicable',
       startingPrice: 699,
       unit: '/Week',
       description:
-        'Engaging 15–30 second AI Reels, YouTube Shorts & promo videos with hooks, captions & beat-synced music.',
+        'Engaging 15–30 second AI Reels, YouTube Shorts & kinetic promo videos with hooks, captions & beat-synced music.',
       tiers: [
         { label: '1 AI Reel / Week', price: 699, display: '₹699 /Week' },
         { label: '2 AI Reels / Week', price: 1299, display: '₹1,299 /Week' },
@@ -93,50 +125,67 @@ export const PACKAGE_CATALOG = {
   websitePlans: [
     {
       id: 'web-1page',
-      tag: 'Basic Website',
+      tag: 'Starter Website',
       title: '1 Page Website',
       price: 5999,
       displayPrice: '₹5,999',
       cycle: '/ One-Time Build',
-      summary: 'High-converting single-page portfolio or business landing page.',
+      summary: 'Clean single-page landing website or personal portfolio built for quick launch.',
       popular: false,
       features: [
-        'Modern dark-luxury or clean light UI design',
-        '100% mobile & tablet responsive layout',
-        'SEO-friendly structure & WhatsApp lead CTA',
+        'Modern dark or clean light responsive UI',
+        '100% mobile & tablet optimized layout',
+        'SEO-friendly structure & WhatsApp CTA',
         'Fast React / HTML5 build deployed on Vercel'
       ]
     },
     {
       id: 'web-3page',
-      tag: 'Standard Website',
+      tag: 'Business Standard',
       title: '3 Page Website',
       price: 8499,
       displayPrice: '₹8,499',
       cycle: '/ One-Time Build',
-      summary: 'Multi-page business showcase built to earn local & online client trust.',
-      popular: true,
+      summary: 'Multi-page business showcase engineered to earn local & online client trust.',
+      popular: false,
       features: [
         '3 custom-designed pages (Home, Services, Contact)',
-        'Business-ready inquiry & WhatsApp booking forms',
+        'Business inquiry & WhatsApp booking forms',
         'Responsive desktop & mobile navigation',
         'On-page SEO tags, sitemap & Google Maps ready'
       ]
     },
     {
       id: 'web-5page',
-      tag: 'Premium / MERN',
-      title: '5 Page Dynamic / MERN Website',
+      tag: 'MERN Full-Stack',
+      title: '5 Page Dynamic MERN Website',
       price: 11499,
       displayPrice: '₹11,499',
       cycle: '/ One-Time Build',
-      summary: 'Full brand & catalog experience with React UI, Express API & MongoDB ready.',
+      summary: 'Full brand & catalog experience with React UI, Express API & MongoDB database.',
       popular: false,
       features: [
         '5 custom pages + interactive UI components',
-        'MongoDB / Express API contact or catalog backend',
-        'Advanced SEO optimization & Core Web Vitals tuning',
-        'GitHub repo + Vercel production deployment setup'
+        'MongoDB + Express API lead/catalog backend',
+        'Core Web Vitals speed tuning & SEO schema',
+        'GitHub repository + Vercel production setup'
+      ]
+    },
+    {
+      id: 'web-3d-flagship',
+      tag: '3D Flagship Studio',
+      title: '3D Animation Website',
+      price: 100000,
+      displayPrice: '₹1,00,000',
+      cycle: '/ Complete 3D Build',
+      summary:
+        'Bespoke luxury 3D animated website with interactive WebGL/3D scenes, scroll choreography, MERN backend & custom brand storytelling.',
+      popular: true,
+      features: [
+        'Custom interactive 3D scenes, WebGL particles & 3D product/cube stages',
+        '60fps scroll-driven animations & interactive 3D Photo/Portfolio Album',
+        'Full MERN Stack backend (MongoDB + Express + Admin CMS)',
+        'Priority architecture, custom SEO, GitHub & Vercel enterprise setup'
       ]
     }
   ]

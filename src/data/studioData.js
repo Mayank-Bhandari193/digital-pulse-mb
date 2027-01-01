@@ -1,10 +1,10 @@
 export const STUDIO_INFO = {
   brand: 'The Digital Pulse MB',
-  tagline: 'Design · Develop · Grow',
+  tagline: 'Design · Develop · 3D Motion · Grow',
   founder: 'Mayank Bhandari',
-  roleTitle: 'MERN Stack Developer & Creative Lead',
-  qualification: 'MCA (8.4 CGPA) · BCA (8.3 CGPA)',
-  workModel: 'Freelancer & Full-Stack Builder · 1–2 Hr/Day Sprint Model',
+  roleTitle: 'MERN Stack Developer & 3D Creative Lead',
+  qualification: 'MCA (Jain University) · BCA (IITM, GGSIPU)',
+  workModel: 'Freelancer & Full-Stack 3D Studio · 1–2 Hr/Day Sprint Model',
   location: 'Najafgarh, New Delhi, India',
   phoneCall: '+91 9818939914',
   phoneDisplay: '9818939914',
@@ -26,10 +26,28 @@ export function buildWhatsAppLink(number, message) {
 
 export const LIVE_BAR_PLANS = [
   {
-    label: 'MERN Stack & Responsive Websites (Vercel Ready)',
+    label: 'Flagship 3D Animation Website (Custom 3D + MERN)',
+    price: '₹1,00,000',
+    service: 'Website Design, GMB & SEO Setup',
+    plan: '3D Animation Website (₹1,00,000)'
+  },
+  {
+    label: 'Interactive 3D Digital Photo Album (QR + Music)',
+    price: '₹2,499+ /Album',
+    service: 'Interactive 3D Digital Photo Album',
+    plan: 'Essential Album (25 Photos · 3D Flip) (₹2,499 /Album)'
+  },
+  {
+    label: 'Responsive Business & MERN Websites (Vercel Ready)',
     price: '₹5,999 – ₹11,499',
     service: 'Website Design, GMB & SEO Setup',
-    plan: '3 Page Website (₹8,499)'
+    plan: '5 Page Dynamic MERN Website (₹11,499)'
+  },
+  {
+    label: 'Creative Add-Ons — 3D E-Invites, QR Menus & Lookbooks',
+    price: '₹999+ /Pack',
+    service: 'Creative Add-Ons — E-Invites, QR Menu & Lookbooks',
+    plan: 'Digital E-Invite / Motion Card (₹999 /Invite)'
   },
   {
     label: 'Graphic Design — 3 Posts / Week (Weekly Delivery)',
@@ -38,26 +56,26 @@ export const LIVE_BAR_PLANS = [
     plan: '3 Posts / Week (₹449 /Week)'
   },
   {
-    label: 'AI Reels — 1 AI Reel / Week (15–30s)',
+    label: 'AI Reels & 3D Motion Shorts — 1 Reel / Week',
     price: '₹699 /Week',
-    service: 'Reels & AI Video Creation — Weekly Retainer Packs',
+    service: 'AI Reels & 3D Motion Shorts — Weekly Retainers',
     plan: '1 AI Reel / Week (₹699 /Week)'
-  },
-  {
-    label: 'Product Image Editing — 5 / 10 / 15 Images / Week',
-    price: '₹749 – ₹1,899 /Wk',
-    service: 'Image & Product Image Editing — Weekly Catalog Sets',
-    plan: '5 Images / Week (₹749 /Week)'
-  },
-  {
-    label: 'Content SEO & Weekly Schedule — Title, Description & Hashtags',
-    price: '₹849 – ₹1,849 /Wk',
-    service: 'Content SEO & Weekly Schedule — Title, Description & Hashtags',
-    plan: '3 Content Sets / Week (₹849 /Week)'
   }
 ];
 
 export const ENGINEERING_PROJECTS = [
+  {
+    id: 'digital-pulse-3d',
+    category: 'mern',
+    title: 'The Digital Pulse MB — 3D Studio & MERN Platform',
+    badge: '3D UI + MERN + Vercel',
+    summary:
+      'Interactive 3D particle canvas, draggable 3D studio cube, 3D page-flip Photo Album demo, Express + MongoDB REST API & live bundle estimator deployed on Vercel.',
+    stack: ['MongoDB', 'Express.js', 'React 19', 'Node.js', '3D Canvas/CSS', 'Vercel'],
+    image: '/assets/img/samples/web-landing-sample.jpg',
+    github: 'https://github.com/Mayank-Bhandari193/digital-pulse-mb',
+    highlight: 'Flagship 3D Studio'
+  },
   {
     id: 'loop11',
     category: 'fullstack',
@@ -69,18 +87,6 @@ export const ENGINEERING_PROJECTS = [
     image: '/assets/img/samples/web-apps-sample.jpg',
     github: 'https://github.com/Mayank-Bhandari193/loop11',
     highlight: 'Built at Zidio (Team Leader)'
-  },
-  {
-    id: 'digital-pulse-mern',
-    category: 'mern',
-    title: 'The Digital Pulse MB — Full-Stack Studio Platform',
-    badge: 'MERN + Vercel Serverless',
-    summary:
-      'Clean full-stack studio & portfolio platform built with React, Vite, Express.js, Mongoose/MongoDB & Vercel Serverless Functions, featuring a live bundle estimator and admin vault.',
-    stack: ['MongoDB', 'Express.js', 'React', 'Node.js', 'Vercel'],
-    image: '/assets/img/samples/web-landing-sample.jpg',
-    github: 'https://github.com/Mayank-Bhandari193/digital-pulse-mb',
-    highlight: 'Live Client Platform'
   },
   {
     id: 'trust-group-cms',
@@ -105,6 +111,51 @@ export const ENGINEERING_PROJECTS = [
     image: '/assets/img/samples/sparroweye-redesign.jpg',
     github: 'https://github.com/Mayank-Bhandari193/bookStoreApp',
     highlight: 'MERN Architecture'
+  }
+];
+
+export const ALBUM_PAGES = [
+  {
+    chapter: 'Chapter 01 · Flagship Web',
+    title: '3D Brand & Studio Experiences',
+    caption: 'Interactive landing pages, 3D motion hero scenes & high-conversion layouts engineered for modern founders.',
+    tag: '₹1,00,000 Flagship 3D',
+    image: '/assets/img/samples/web-landing-sample.jpg'
+  },
+  {
+    chapter: 'Chapter 02 · SaaS & Dashboards',
+    title: 'MERN & AI Application UI',
+    caption: 'Clean analytics dashboards, multi-tenant platforms & responsive web apps deployed on Vercel.',
+    tag: 'MERN Stack',
+    image: '/assets/img/samples/web-apps-sample.jpg'
+  },
+  {
+    chapter: 'Chapter 03 · Product Studio',
+    title: 'E-Commerce Catalog Retouching',
+    caption: 'Studio lighting, pure background cutouts & marketplace polish for Amazon, Flipkart and D2C brands.',
+    tag: '₹749+/Wk',
+    image: '/assets/img/samples/prod-headphones-after.jpg'
+  },
+  {
+    chapter: 'Chapter 04 · Luxury Watch',
+    title: 'Sharp Detail & Glare Control',
+    caption: 'Crisp product framing built for interactive 3D lookbooks and digital photo albums.',
+    tag: '3D Lookbook',
+    image: '/assets/img/samples/prod-watch-after.jpg'
+  },
+  {
+    chapter: 'Chapter 05 · Brand Posters',
+    title: 'Social & Campaign Visuals',
+    caption: 'High-contrast festival posters, course banners, and studio rate cards crafted for instant client clarity.',
+    tag: '₹449+/Wk',
+    image: '/assets/img/digital-pulse-2027-poster.jpg'
+  },
+  {
+    chapter: 'Chapter 06 · Client Identity',
+    title: 'Sparrow Eye & Local Brand Growth',
+    caption: 'Cohesive digital marketing creatives, SEO strategies & web redesigns delivered week by week.',
+    tag: 'Design · Grow',
+    image: '/assets/img/samples/sparroweye-website.jpg'
   }
 ];
 
@@ -186,8 +237,8 @@ export const EXPERIENCE_TIMELINE = [
 
 export const TECH_STACK_GROUPS = [
   {
-    title: 'MERN & Frontend',
-    items: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'Next.js', 'TypeScript', 'JavaScript (ES6+)', 'HTML5 / CSS3']
+    title: 'MERN & 3D Frontend',
+    items: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'Next.js', '3D WebGL / CSS3D', 'TypeScript', 'JavaScript (ES6+)']
   },
   {
     title: 'Backend, DB & Cloud',
@@ -195,33 +246,33 @@ export const TECH_STACK_GROUPS = [
   },
   {
     title: 'AI, SEO & Creative',
-    items: ['Groq LLM & RAG', 'Technical SEO', 'Google Search Console', 'UI/UX Design', 'Graphic & Logo Sets', 'AI Reels & Retouching']
+    items: ['Groq LLM & RAG', '3D Photo Albums', 'Technical SEO', 'Google Search Console', 'Graphic & Logo Sets', 'AI Reels & E-Invites']
   }
 ];
 
 export const HOME_FAQS = [
   {
-    q: 'Are you available as a Fresher MERN Developer & Freelancer?',
-    a: 'Yes! I am an MCA graduate (8.4 CGPA) building production-ready MERN Stack, React, and Next.js websites deployed on GitHub & Vercel — available both for freelance client projects (1–2 hr/day sprint model) and full-time software engineering roles.'
+    q: 'What is included in the ₹1,00,000 3D Animation Website package?',
+    a: 'Our Flagship 3D Animation Website (₹1,00,000) includes custom interactive 3D scenes & particle backgrounds, smooth 60fps scroll choreography, an interactive 3D showcase/photo album, full MERN Stack backend (MongoDB + Express + Admin CMS), SEO optimization, and GitHub + Vercel production deployment.'
   },
   {
-    q: 'How does Weekly Delivery work for creative & SEO retainers?',
-    a: 'Once your brief and brand assets are confirmed, all posts, AI reels, catalog images, or Content SEO & Schedules are delivered week by week with clear review checkpoints.'
+    q: 'How does the Interactive 3D Digital Photo Album (₹2,499+) work?',
+    a: 'Instead of heavy PDFs, we build a fast, mobile-friendly 3D page-flip digital photo album hosted online with a shareable link & QR code. Starting at ₹2,499 for 25 curated photos — perfect for weddings, anniversaries, birthdays, corporate events, or product lookbooks.'
+  },
+  {
+    q: 'Do you also offer affordable starter websites and creative packs?',
+    a: 'Yes! Starter websites begin at ₹5,999 (1 Page), ₹8,499 (3 Page), and ₹11,499 (5 Page MERN). Creative minimum packs include Digital E-Invites (₹999), Smart QR Digital Menus/Bio Cards (₹1,999), Social Posts (₹449+/Wk), and AI Reels (₹699+/Wk).'
+  },
+  {
+    q: 'Are Domain, Hosting & Paid Ad Spend included in Website Plans?',
+    a: 'Website builds cover UI/3D engineering, responsive development, Vercel deployment setup, and on-page SEO. Custom domain registration, paid hosting upgrades, and paid ad spend are billed separately as per project requirements.'
   },
   {
     q: 'When does the Urgent Priority Charge (+25%) apply?',
-    a: 'Standard weekly delivery has zero rush fee. If you need expedited priority turnaround ahead of the regular weekly schedule, a +25% urgent rush surcharge applies.'
-  },
-  {
-    q: 'Are Domain, Hosting & Ad Spend included in Website Plans?',
-    a: 'Website builds (1 Page ₹5,999 · 3 Page ₹8,499 · 5 Page MERN ₹11,499) cover UI design, responsive development, Vercel/GitHub deployment setup, and on-page SEO. Domain registration, paid hosting, and ad spend are billed separately as required.'
-  },
-  {
-    q: 'Does Content SEO & Weekly Schedule include video editing?',
-    a: 'No. Content SEO & Weekly Schedule plans (₹849–₹1,849/Wk) deliver search-intent Titles, Descriptions, Hashtags, and a Weekly Content Schedule. Video upload/editing is not included, and custom thumbnails carry an extra charge.'
+    a: 'Standard weekly & milestone delivery has zero rush fee. If you require expedited priority turnaround ahead of the standard schedule, a +25% urgent rush surcharge applies.'
   },
   {
     q: 'How do inquiries work on this MERN website?',
-    a: 'When you submit a brief on Contact, it validates cleanly, saves directly to our Express + MongoDB API (/api/inquiries), and gives you a 1-click WhatsApp (+91 9354745077) handoff for instant conversation.'
+    a: 'Every form validates cleanly, saves directly to our Express + MongoDB API (/api/inquiries), and opens a formatted WhatsApp (+91 9354745077) message for immediate discussion.'
   }
 ];

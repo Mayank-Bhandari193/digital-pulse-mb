@@ -21,8 +21,8 @@ export default function AboutPage() {
             Meet <span className="text-gradient">{STUDIO_INFO.founder}</span>
           </h1>
           <p>
-            MCA graduate (8.4/10 CGPA), Full-Stack MERN Developer, and Creative Lead behind{' '}
-            <strong>{STUDIO_INFO.brand}</strong> in Najafgarh, New Delhi — crafting reliable web apps, SEO growth systems, and clean visual branding.
+            MCA graduate, Full-Stack MERN Developer, and 3D Creative Lead behind{' '}
+            <strong>{STUDIO_INFO.brand}</strong> in Najafgarh, New Delhi — crafting interactive 3D websites, digital photo albums, SEO systems, and scalable web apps.
           </p>
         </div>
       </section>
@@ -33,23 +33,23 @@ export default function AboutPage() {
             <div>
               <span className="eyebrow eyebrow--gold">Fresher Starting · Real Shipped Work</span>
               <h2 style={{ fontSize: 'clamp(1.55rem, 2.8vw, 2.1rem)', margin: '0.9rem 0 0.75rem' }}>
-                Design · Develop · Grow
+                Design · Develop · 3D Motion · Grow
               </h2>
               <p style={{ marginBottom: '0.9rem' }}>
-                Starting my engineering career with hands-on shipping across{' '}
-                <strong>MongoDB, Express.js, React.js, Node.js, Next.js &amp; PostgreSQL</strong>, I combine clean software engineering with practical digital marketing and UI/UX sense so clients get products that actually convert.
+                Starting my engineering journey with hands-on shipping across{' '}
+                <strong>MongoDB, Express.js, React.js, Node.js, Next.js &amp; interactive 3D Web UI</strong>, I combine clean software engineering with practical digital marketing and visual storytelling so clients get products that stand out.
               </p>
               <p>
-                Through <strong>{STUDIO_INFO.brand}</strong>, I work on a lean{' '}
-                <strong>1–2 hours/day per client sprint model</strong> — giving startups and businesses affordable direct execution without agency overhead.
+                Through <strong>{STUDIO_INFO.brand}</strong>, I work on a focused{' '}
+                <strong>1–2 hours/day per client sprint model</strong> — giving startups and businesses direct founder-led delivery without agency overhead.
               </p>
 
               <div className="skill-chips">
+                <span className="skill-chip">3D Web Animation</span>
                 <span className="skill-chip">MERN Stack</span>
                 <span className="skill-chip">GitHub &amp; Vercel</span>
-                <span className="skill-chip">Next.js &amp; TypeScript</span>
+                <span className="skill-chip">3D Photo Albums</span>
                 <span className="skill-chip">Technical SEO</span>
-                <span className="skill-chip">UI/UX &amp; Branding</span>
               </div>
             </div>
 
@@ -73,14 +73,14 @@ export default function AboutPage() {
                   {STUDIO_INFO.founder}
                 </strong>
                 <span style={{ fontSize: '0.84rem', color: 'var(--cyan-300)' }}>
-                  Software Engineer &amp; Creative Lead
+                  Software Engineer &amp; 3D Creative Lead
                 </span>
               </div>
             </div>
 
             <ul className="monolith-list">
-              <li><span>MCA</span><strong>Jain University (2022–2024) · 8.4/10</strong></li>
-              <li><span>BCA</span><strong>IITM, Janakpuri GGSIPU · 8.3/10</strong></li>
+              <li><span>Postgraduate</span><strong>MCA · Jain University</strong></li>
+              <li><span>Undergraduate</span><strong>BCA · IITM, GGSIPU</strong></li>
               <li><span>Location</span><strong>{STUDIO_INFO.location}</strong></li>
               <li><span>Call / Hiring</span><strong>{STUDIO_INFO.phoneCall}</strong></li>
               <li><span>WhatsApp Desk</span><strong>{STUDIO_INFO.waClientDisplay}</strong></li>
@@ -106,8 +106,8 @@ export default function AboutPage() {
           <SectionHeader
             eyebrow="Technical &amp; Creative Skills"
             center
-            title="Full-Stack Engineering Matrix"
-            subtitle="Tools and technologies I use daily to build, deploy, and rank client products."
+            title="Full-Stack &amp; 3D Engineering Matrix"
+            subtitle="Tools and technologies I use daily to build, animate, deploy, and rank client products."
           />
 
           <div className="grid-3">
@@ -162,8 +162,8 @@ export default function AboutPage() {
                 </div>
                 <h3>Academic Foundation</h3>
                 <p>
-                  <strong>MCA</strong> — Jain University (2022–2024), CGPA 8.4/10<br />
-                  <strong>BCA</strong> — IITM, Janakpuri, GGSIPU (2018–2021), CGPA 8.3/10
+                  <strong>MCA (Master of Computer Applications)</strong> — Jain University (2022–2024)<br />
+                  <strong>BCA (Bachelor of Computer Applications)</strong> — IITM, Janakpuri, GGSIPU (2018–2021)
                 </p>
               </div>
             </div>

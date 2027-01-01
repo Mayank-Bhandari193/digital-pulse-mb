@@ -7,6 +7,7 @@ import SectionHeader from '../components/SectionHeader';
 
 const CATEGORIES = [
   { key: 'all', label: 'All Services' },
+  { key: 'creativity', label: '3D Album & Creative (₹999+)' },
   { key: 'posts', label: 'Posts (₹449+)' },
   { key: 'reels', label: 'AI Reels (₹699+)' },
   { key: 'catalog', label: 'Catalog Editing' },
@@ -19,8 +20,9 @@ export default function ServicesPage() {
   const [category, setCategory] = useState('all');
   const [query, setQuery] = useState('');
 
-  // Bundle builder state
   const [selections, setSelections] = useState({
+    'photo-album-3d': 0,
+    'creative-addons': 0,
     'graphic-design': 449,
     'ai-reels': 0,
     'product-editing': 0,
@@ -83,7 +85,7 @@ export default function ServicesPage() {
 
   const bundleWaText = useMemo(() => {
     const summaryLines = bundleSummary.lines.map((l) => `• ${l.label}: ${l.value}`).join('\n');
-    return `Hi Mayank! I built a custom bundle on The Digital Pulse MB:\n${summaryLines || '• Custom Consultation'}\nUrgent (+25%): ${urgent ? 'Yes' : 'No'}\nWeekly Total: ₹${bundleSummary.weeklyTotal.toLocaleString('en-IN')}\nOne-Time Website/Logo Total: ₹${bundleSummary.oneTimeTotal.toLocaleString('en-IN')}`;
+    return `Hi Mayank! I built a custom bundle on The Digital Pulse MB:\n${summaryLines || '• Custom Consultation'}\nUrgent (+25%): ${urgent ? 'Yes' : 'No'}\nWeekly Total: ₹${bundleSummary.weeklyTotal.toLocaleString('en-IN')}\nOne-Time Total (Web/Album/Creative): ₹${bundleSummary.oneTimeTotal.toLocaleString('en-IN')}`;
   }, [bundleSummary, urgent]);
 
   return (
@@ -95,20 +97,72 @@ export default function ServicesPage() {
           </div>
           <span className="eyebrow">Transparent Studio Plans</span>
           <h1>
-            MERN Websites &amp; <span className="text-gradient">Weekly Growth Packages</span>
+            3D Websites, Photo Albums &amp; <span className="text-gradient">Creative Packages</span>
           </h1>
           <p>
-            Executed on a focused <strong>1–2 hours/day per client</strong> sprint model — clean pricing across Weekly Posts, AI Reels, Product Editing, SEO Schedules, Logo Sets &amp; Responsive Websites.
+            Minimum profitable studio pricing built for quality &amp; client ROI — from our flagship{' '}
+            <strong>₹1,00,000 3D Animation Website</strong> and <strong>3D Digital Photo Albums (₹2,499+)</strong> to E-Invites (₹999+), QR Menus (₹1,999+), and weekly social/SEO retainers.
           </p>
         </div>
       </section>
 
-      <section className="section" id="weekly-packages">
+      <section className="section" id="website-plans">
         <div className="container">
           <SectionHeader
-            eyebrow="5 Core Packages"
+            eyebrow="Website &amp; 3D Engineering"
             gold
-            title="Weekly Retainers &amp; Brand Sets"
+            center
+            title="Website Design &amp; Flagship 3D Animation"
+            subtitle="Choose a lean starter site or our signature ₹1,00,000 3D Animation Website with full MERN backend."
+          />
+
+          <div className="web-plans-grid">
+            {catalog.websitePlans.map((plan) => (
+              <article
+                key={plan.id}
+                className={`web-plan-card ${plan.popular ? 'web-plan-card--popular' : ''}`}
+              >
+                {plan.popular && <span className="web-plan-badge">Flagship 3D</span>}
+                <div>
+                  <div className="card-top">
+                    <div className={`icon-box ${plan.popular ? 'icon-box--gold' : ''}`} aria-hidden="true">
+                      <Layers size={20} />
+                    </div>
+                    <span className="card-tag">{plan.tag}</span>
+                  </div>
+                  <h3>{plan.title}</h3>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>{plan.summary}</p>
+                  <div className="web-plan-price-row">
+                    <span className="web-plan-price">{plan.displayPrice}</span>
+                    <span className="web-plan-cycle">{plan.cycle}</span>
+                  </div>
+                  <ul className="check-list">
+                    {plan.features.map((feat) => (
+                      <li key={feat}>
+                        <Check size={16} aria-hidden="true" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <Link
+                  className={`btn ${plan.popular ? 'btn--gold' : 'btn--outline'}`}
+                  to={`/contact?service=${encodeURIComponent('Website Design, GMB & SEO Setup')}&plan=${encodeURIComponent(`${plan.title} (${plan.displayPrice})`)}`}
+                >
+                  Book {plan.title} →
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--surface" id="weekly-packages">
+        <div className="container">
+          <SectionHeader
+            eyebrow="Photo Albums · Creative Packs · Retainers"
+            gold
+            title="3D Albums, Creative Add-Ons &amp; Weekly Plans"
             subtitle="Filter by category or search any plan below."
           />
 
@@ -117,7 +171,7 @@ export default function ServicesPage() {
               className="form-control"
               style={{ maxWidth: '360px' }}
               type="search"
-              placeholder="Search plans (e.g., 449 post, AI reel, logo, SEO)..."
+              placeholder="Search (e.g., photo album, invite, 449 post, reel)..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               aria-label="Search service plans"
@@ -185,68 +239,40 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section section--surface" id="website-plans">
-        <div className="container">
-          <SectionHeader
-            eyebrow="Website Engineering"
-            gold
-            center
-            title="Website Design &amp; MERN Development"
-            subtitle="Fast, mobile-first builds deployed to Vercel with clean React/HTML code and SEO setup."
-          />
-
-          <div className="grid-3">
-            {catalog.websitePlans.map((plan) => (
-              <article
-                key={plan.id}
-                className={`web-plan-card ${plan.popular ? 'web-plan-card--popular' : ''}`}
-              >
-                {plan.popular && <span className="web-plan-badge">Most Popular</span>}
-                <div>
-                  <div className="card-top">
-                    <div className={`icon-box ${plan.popular ? 'icon-box--gold' : ''}`} aria-hidden="true">
-                      <Layers size={20} />
-                    </div>
-                    <span className="card-tag">{plan.tag}</span>
-                  </div>
-                  <h3>{plan.title}</h3>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem' }}>{plan.summary}</p>
-                  <div className="web-plan-price-row">
-                    <span className="web-plan-price">{plan.displayPrice}</span>
-                    <span className="web-plan-cycle">{plan.cycle}</span>
-                  </div>
-                  <ul className="check-list">
-                    {plan.features.map((feat) => (
-                      <li key={feat}>
-                        <Check size={16} aria-hidden="true" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <Link
-                  className={`btn ${plan.popular ? 'btn--gold' : 'btn--outline'}`}
-                  to={`/contact?service=${encodeURIComponent('Website Design, GMB & SEO Setup')}&plan=${encodeURIComponent(`${plan.title} (${plan.displayPrice})`)}`}
-                >
-                  Book {plan.title} →
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="section" id="bundle-builder">
         <div className="container">
           <SectionHeader
             eyebrow="Interactive Estimator"
             gold
-            title="Build Your Custom Weekly Bundle"
-            subtitle="Combine weekly retainers and one-time website/logo builds to get instant pricing."
+            title="Build Your Custom Project &amp; Studio Bundle"
+            subtitle="Combine 3D Websites, Photo Albums, Creative Add-ons & Weekly Retainers for an instant estimate."
           />
 
           <div className="bundle-layout">
             <div className="bundle-list">
+              <div className="bundle-row">
+                <div>
+                  <h3>Website / Flagship 3D Animation Build</h3>
+                  <p>Domain registration &amp; hosting billed separately</p>
+                </div>
+                <select
+                  className="form-control"
+                  style={{ maxWidth: '270px' }}
+                  value={selections.website}
+                  onChange={(e) =>
+                    setSelections((prev) => ({ ...prev, website: Number(e.target.value) }))
+                  }
+                  aria-label="Website Build Plan"
+                >
+                  <option value={0}>None (₹0)</option>
+                  {catalog.websitePlans.map((w) => (
+                    <option key={w.id} value={w.price}>
+                      {w.title} — {w.displayPrice}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               {catalog.weeklyPackages.map((pkg) => (
                 <div className="bundle-row" key={pkg.id}>
                   <div>
@@ -255,8 +281,8 @@ export default function ServicesPage() {
                   </div>
                   <select
                     className="form-control"
-                    style={{ maxWidth: '250px' }}
-                    value={selections[pkg.id]}
+                    style={{ maxWidth: '270px' }}
+                    value={selections[pkg.id] || 0}
                     onChange={(e) =>
                       setSelections((prev) => ({ ...prev, [pkg.id]: Number(e.target.value) }))
                     }
@@ -274,31 +300,8 @@ export default function ServicesPage() {
 
               <div className="bundle-row">
                 <div>
-                  <h3>Website Design &amp; MERN Build (One-Time)</h3>
-                  <p>Domain registration &amp; hosting billed separately</p>
-                </div>
-                <select
-                  className="form-control"
-                  style={{ maxWidth: '250px' }}
-                  value={selections.website}
-                  onChange={(e) =>
-                    setSelections((prev) => ({ ...prev, website: Number(e.target.value) }))
-                  }
-                  aria-label="Website Build Plan"
-                >
-                  <option value={0}>None (₹0)</option>
-                  {catalog.websitePlans.map((w) => (
-                    <option key={w.id} value={w.price}>
-                      {w.title} — {w.displayPrice}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="bundle-row">
-                <div>
                   <h3>Urgent Priority Delivery (+25% Charge)</h3>
-                  <p>Optional expedited turnaround outside standard weekly sprints</p>
+                  <p>Optional expedited turnaround outside standard delivery</p>
                 </div>
                 <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem', cursor: 'pointer', color: 'var(--gold-300)' }}>
                   <input
@@ -340,7 +343,7 @@ export default function ServicesPage() {
                 </div>
                 {bundleSummary.oneTimeTotal > 0 && (
                   <div className="bundle-total-row" style={{ marginTop: '0.35rem' }}>
-                    <span style={{ color: 'var(--text-muted)', fontSize: '0.86rem' }}>+ One-Time Website / Logo</span>
+                    <span style={{ color: 'var(--text-muted)', fontSize: '0.86rem' }}>+ One-Time Web / Album / Pack</span>
                     <strong style={{ fontFamily: 'var(--font-mono)', color: 'var(--cyan-300)' }}>
                       ₹{bundleSummary.oneTimeTotal.toLocaleString('en-IN')}
                     </strong>
