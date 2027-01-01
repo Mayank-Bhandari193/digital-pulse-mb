@@ -7,12 +7,12 @@ import SectionHeader from '../components/SectionHeader';
 
 const CATEGORIES = [
   { key: 'all', label: 'All Services' },
-  { key: 'creativity', label: '3D Album & Creative (₹999+)' },
-  { key: 'posts', label: 'Posts (₹449+)' },
-  { key: 'reels', label: 'AI Reels (₹699+)' },
-  { key: 'catalog', label: 'Catalog Editing' },
-  { key: 'seo', label: 'SEO & Schedule' },
-  { key: 'logos', label: 'Logo Sets' }
+  { key: 'logos', label: 'Advanced Logos (5/10 Set)' },
+  { key: 'creativity', label: '3D Album (5/10/15) & Creative' },
+  { key: 'seo', label: 'SEO (₹999+/Wk)' },
+  { key: 'reels', label: 'AI Reels (₹799+/Wk)' },
+  { key: 'posts', label: 'Posts (₹599+/Wk)' },
+  { key: 'catalog', label: 'Catalog Editing' }
 ];
 
 export default function ServicesPage() {
@@ -21,15 +21,17 @@ export default function ServicesPage() {
   const [query, setQuery] = useState('');
 
   const [selections, setSelections] = useState({
-    'photo-album-3d': 0,
-    'creative-addons': 0,
-    'graphic-design': 449,
-    'ai-reels': 0,
-    'product-editing': 0,
-    'seo-schedule': 0,
     'logo-sets': 0,
-    website: 0
+    'photo-album-3d': 0,
+    'seo-schedule': 0,
+    'ai-reels': 0,
+    'graphic-design': 0,
+    'product-editing': 0,
+    'creative-addons': 0,
+    website: 49999
   });
+  const [maintenancePlan, setMaintenancePlan] = useState(0);
+  const [leadCaptureAddon, setLeadCaptureAddon] = useState(false);
   const [urgent, setUrgent] = useState(false);
 
   useEffect(() => {
@@ -54,18 +56,9 @@ export default function ServicesPage() {
 
   const bundleSummary = useMemo(() => {
     const lines = [];
-    let weeklyBase = 0;
+    let recurringWeekly = 0;
+    let recurringMonthly = 0;
     let oneTimeBase = 0;
-
-    catalog.weeklyPackages.forEach((pkg) => {
-      const price = Number(selections[pkg.id] || 0);
-      if (price > 0) {
-        const tier = pkg.tiers.find((t) => t.price === price);
-        lines.push({ label: pkg.title.split('—')[0].trim(), value: tier?.display || `₹${price}` });
-        if (pkg.unit === '/Week') weeklyBase += price;
-        else oneTimeBase += price;
-      }
-    });
 
     if (selections.website > 0) {
       const wp = catalog.websitePlans.find((w) => w.price === Number(selections.website));
@@ -75,17 +68,38 @@ export default function ServicesPage() {
       }
     }
 
+    catalog.weeklyPackages.forEach((pkg) => {
+      const price = Number(selections[pkg.id] || 0);
+      if (price > 0) {
+        const tier = pkg.tiers.find((t) => t.price === price);
+        lines.push({ label: pkg.title.split('—')[0].trim(), value: tier?.display || `₹${price}` });
+        if (pkg.unit === '/Week') recurringWeekly += price;
+        else oneTimeBase += price;
+      }
+    });
+
+    if (maintenancePlan > 0) {
+      lines.push({ label: 'Website Maintenance (AMC)', value: `₹${maintenancePlan.toLocaleString('en-IN')} /Mo` });
+      recurringMonthly += maintenancePlan;
+    }
+
+    if (leadCaptureAddon) {
+      lines.push({ label: 'Lead Capture, CRM & Pixel Setup', value: '₹3,500' });
+      oneTimeBase += 3500;
+    }
+
     const multiplier = urgent ? 1.25 : 1;
     return {
       lines,
-      weeklyTotal: Math.round(weeklyBase * multiplier),
+      weeklyTotal: Math.round(recurringWeekly * multiplier),
+      monthlyTotal: recurringMonthly,
       oneTimeTotal: Math.round(oneTimeBase * multiplier)
     };
-  }, [catalog, selections, urgent]);
+  }, [catalog, selections, maintenancePlan, leadCaptureAddon, urgent]);
 
   const bundleWaText = useMemo(() => {
     const summaryLines = bundleSummary.lines.map((l) => `• ${l.label}: ${l.value}`).join('\n');
-    return `Hi Mayank! I built a custom bundle on The Digital Pulse MB:\n${summaryLines || '• Custom Consultation'}\nUrgent (+25%): ${urgent ? 'Yes' : 'No'}\nWeekly Total: ₹${bundleSummary.weeklyTotal.toLocaleString('en-IN')}\nOne-Time Total (Web/Album/Creative): ₹${bundleSummary.oneTimeTotal.toLocaleString('en-IN')}`;
+    return `Hi Mayank! I built a project estimate on The Digital Pulse MB:\n${summaryLines || '• Custom Consultation'}\nUrgent (+25%): ${urgent ? 'Yes' : 'No'}\nOne-Time Build/Creative Total: ₹${bundleSummary.oneTimeTotal.toLocaleString('en-IN')}\nWeekly Retainer: ₹${bundleSummary.weeklyTotal.toLocaleString('en-IN')}/Wk\nMonthly Maintenance: ₹${bundleSummary.monthlyTotal.toLocaleString('en-IN')}/Mo\n(Domain & Cloud Hosting billed extra as per requirement)`;
   }, [bundleSummary, urgent]);
 
   return (
@@ -95,25 +109,27 @@ export default function ServicesPage() {
           <div className="breadcrumb">
             <Link to="/">Home</Link> <span>/</span> <span>Services &amp; Pricing</span>
           </div>
-          <span className="eyebrow">Transparent Studio Plans</span>
+          <span className="eyebrow">High-Profit Studio Pricing · Competitor Benchmark</span>
           <h1>
-            3D Websites, Photo Albums &amp; <span className="text-gradient">Creative Packages</span>
+            MERN Websites, 3D Flagships &amp; <span className="text-gradient">Advanced Creative Packs</span>
           </h1>
           <p>
-            Minimum profitable studio pricing built for quality &amp; client ROI — from our flagship{' '}
-            <strong>₹1,00,000 3D Animation Website</strong> and <strong>3D Digital Photo Albums (₹2,499+)</strong> to E-Invites (₹999+), QR Menus (₹1,999+), and weekly social/SEO retainers.
+            Engineered for client ROI and direct founder accountability — compare our{' '}
+            <strong>₹14,999–₹1,00,000 Website Tiers</strong>, <strong>5/10 Advanced Logo Sets</strong>,{' '}
+            <strong>5/10/15-Page 3D Photo Albums</strong>, SEO &amp; AI Reels against traditional agency rates.
           </p>
         </div>
       </section>
 
+      {/* 4 Website Tiers */}
       <section className="section" id="website-plans">
         <div className="container">
           <SectionHeader
-            eyebrow="Website &amp; 3D Engineering"
+            eyebrow="Website &amp; Software Engineering"
             gold
             center
-            title="Website Design &amp; Flagship 3D Animation"
-            subtitle="Choose a lean starter site or our signature ₹1,00,000 3D Animation Website with full MERN backend."
+            title="Website Design, MERN Stack &amp; 3D Animation Plans"
+            subtitle="High-impact builds engineered to convert — domain, hosting, maintenance & lead CRM added per client scope."
           />
 
           <div className="web-plans-grid">
@@ -131,8 +147,11 @@ export default function ServicesPage() {
                     <span className="card-tag">{plan.tag}</span>
                   </div>
                   <h3>{plan.title}</h3>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>{plan.summary}</p>
-                  <div className="web-plan-price-row">
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>{plan.summary}</p>
+                  <div style={{ marginTop: '0.85rem' }}>
+                    <span className="competitor-strike">Agency Rate: {plan.competitorPrice}</span>
+                  </div>
+                  <div className="web-plan-price-row" style={{ marginTop: '0.2rem' }}>
                     <span className="web-plan-price">{plan.displayPrice}</span>
                     <span className="web-plan-cycle">{plan.cycle}</span>
                   </div>
@@ -149,7 +168,7 @@ export default function ServicesPage() {
                   className={`btn ${plan.popular ? 'btn--gold' : 'btn--outline'}`}
                   to={`/contact?service=${encodeURIComponent('Website Design, GMB & SEO Setup')}&plan=${encodeURIComponent(`${plan.title} (${plan.displayPrice})`)}`}
                 >
-                  Book {plan.title} →
+                  Book {plan.title.split('(')[0].trim()} →
                 </Link>
               </article>
             ))}
@@ -157,12 +176,72 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* Competitor Comparison Table */}
+      <section className="section section--surface" id="competitor-comparison">
+        <div className="container">
+          <SectionHeader
+            eyebrow="Market Benchmark"
+            center
+            title="Competitor Agencies vs. The Digital Pulse MB"
+            subtitle="What agencies typically charge in the market vs. our direct engineer-led pricing."
+          />
+
+          <div className="compare-table-wrap">
+            <table className="compare-table">
+              <thead>
+                <tr>
+                  <th>Deliverable / Scope</th>
+                  <th>Market Competitors</th>
+                  <th>Our Studio Price</th>
+                  <th>Client Advantage</th>
+                </tr>
+              </thead>
+              <tbody>
+                {catalog.competitorComparison?.map((row) => (
+                  <tr key={row.service}>
+                    <td><strong>{row.service}</strong></td>
+                    <td><span className="competitor-strike">{row.competitor}</span></td>
+                    <td><span className="our-price-highlight">{row.ourPrice}</span></td>
+                    <td style={{ color: 'var(--text-muted)' }}>{row.advantage}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* Extra Charges: Maintenance, Hosting & Lead Integration */}
+      <section className="section" id="extra-addons">
+        <div className="container">
+          <SectionHeader
+            eyebrow="Extra Charges (According to Client Requirement)"
+            gold
+            title="Website Maintenance, Hosting &amp; Lead Capture"
+            subtitle="Transparent add-ons billed separately only when your project requires ongoing care, cloud resources, or CRM automation."
+          />
+
+          <div className="grid-4">
+            {catalog.extraCharges?.map((item) => (
+              <div className="glass-card" key={item.title}>
+                <div>
+                  <span className="step-badge">{item.price}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Weekly & Brand Packages */}
       <section className="section section--surface" id="weekly-packages">
         <div className="container">
           <SectionHeader
-            eyebrow="Photo Albums · Creative Packs · Retainers"
+            eyebrow="Advanced Logos · 3D Albums · SEO · AI Reels"
             gold
-            title="3D Albums, Creative Add-Ons &amp; Weekly Plans"
+            title="Creative &amp; Weekly Growth Packages"
             subtitle="Filter by category or search any plan below."
           />
 
@@ -171,7 +250,7 @@ export default function ServicesPage() {
               className="form-control"
               style={{ maxWidth: '360px' }}
               type="search"
-              placeholder="Search (e.g., photo album, invite, 449 post, reel)..."
+              placeholder="Search (e.g., logo, 5/10/15 album, seo, reel)..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               aria-label="Search service plans"
@@ -239,25 +318,26 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* Bundle Estimator */}
       <section className="section" id="bundle-builder">
         <div className="container">
           <SectionHeader
             eyebrow="Interactive Estimator"
             gold
             title="Build Your Custom Project &amp; Studio Bundle"
-            subtitle="Combine 3D Websites, Photo Albums, Creative Add-ons & Weekly Retainers for an instant estimate."
+            subtitle="Combine Websites, 3D Flagships, Maintenance, Lead Setup, Advanced Logos, 3D Albums & Weekly Retainers."
           />
 
           <div className="bundle-layout">
             <div className="bundle-list">
               <div className="bundle-row">
                 <div>
-                  <h3>Website / Flagship 3D Animation Build</h3>
-                  <p>Domain registration &amp; hosting billed separately</p>
+                  <h3>Website / MERN / 3D Flagship Build</h3>
+                  <p>Domain &amp; cloud hosting billed separately per client requirement</p>
                 </div>
                 <select
                   className="form-control"
-                  style={{ maxWidth: '270px' }}
+                  style={{ maxWidth: '280px' }}
                   value={selections.website}
                   onChange={(e) =>
                     setSelections((prev) => ({ ...prev, website: Number(e.target.value) }))
@@ -281,7 +361,7 @@ export default function ServicesPage() {
                   </div>
                   <select
                     className="form-control"
-                    style={{ maxWidth: '270px' }}
+                    style={{ maxWidth: '280px' }}
                     value={selections[pkg.id] || 0}
                     onChange={(e) =>
                       setSelections((prev) => ({ ...prev, [pkg.id]: Number(e.target.value) }))
@@ -297,6 +377,41 @@ export default function ServicesPage() {
                   </select>
                 </div>
               ))}
+
+              <div className="bundle-row">
+                <div>
+                  <h3>Website Maintenance &amp; Care (Monthly AMC)</h3>
+                  <p>Bug fixes, backups, uptime &amp; content updates</p>
+                </div>
+                <select
+                  className="form-control"
+                  style={{ maxWidth: '280px' }}
+                  value={maintenancePlan}
+                  onChange={(e) => setMaintenancePlan(Number(e.target.value))}
+                  aria-label="Monthly Maintenance Plan"
+                >
+                  <option value={0}>None (₹0 /Mo)</option>
+                  <option value={2500}>Essential Care — ₹2,500 /Mo</option>
+                  <option value={4500}>Growth Care + Updates — ₹4,500 /Mo</option>
+                  <option value={6000}>Priority MERN + DB Care — ₹6,000 /Mo</option>
+                </select>
+              </div>
+
+              <div className="bundle-row">
+                <div>
+                  <h3>Lead Capture, CRM &amp; Ad Tracking Setup (+₹3,500)</h3>
+                  <p>CRM webhook, instant email/WA alerts &amp; Meta/Google conversion pixels</p>
+                </div>
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem', cursor: 'pointer', color: 'var(--cyan-300)' }}>
+                  <input
+                    type="checkbox"
+                    checked={leadCaptureAddon}
+                    onChange={(e) => setLeadCaptureAddon(e.target.checked)}
+                    style={{ width: '18px', height: '18px', accentColor: 'var(--cyan-400)' }}
+                  />
+                  Add Lead / CRM (+₹3,500)
+                </label>
+              </div>
 
               <div className="bundle-row">
                 <div>
@@ -317,7 +432,7 @@ export default function ServicesPage() {
 
             <aside className="bundle-summary" aria-label="Selected Bundle Summary">
               <div>
-                <span className="eyebrow">Your Custom Plan</span>
+                <span className="eyebrow">Your Custom Estimate</span>
                 <h3 style={{ fontSize: '1.3rem', marginTop: '0.65rem' }}>Bundle Summary</h3>
               </div>
 
@@ -338,14 +453,22 @@ export default function ServicesPage() {
 
               <div>
                 <div className="bundle-total-row">
-                  <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Weekly Retainer</span>
-                  <span className="bundle-total-amount">₹{bundleSummary.weeklyTotal.toLocaleString('en-IN')}</span>
+                  <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>One-Time Build &amp; Creative</span>
+                  <span className="bundle-total-amount">₹{bundleSummary.oneTimeTotal.toLocaleString('en-IN')}</span>
                 </div>
-                {bundleSummary.oneTimeTotal > 0 && (
+                {bundleSummary.weeklyTotal > 0 && (
                   <div className="bundle-total-row" style={{ marginTop: '0.35rem' }}>
-                    <span style={{ color: 'var(--text-muted)', fontSize: '0.86rem' }}>+ One-Time Web / Album / Pack</span>
+                    <span style={{ color: 'var(--text-muted)', fontSize: '0.86rem' }}>+ Weekly Retainers</span>
                     <strong style={{ fontFamily: 'var(--font-mono)', color: 'var(--cyan-300)' }}>
-                      ₹{bundleSummary.oneTimeTotal.toLocaleString('en-IN')}
+                      ₹{bundleSummary.weeklyTotal.toLocaleString('en-IN')} /Wk
+                    </strong>
+                  </div>
+                )}
+                {bundleSummary.monthlyTotal > 0 && (
+                  <div className="bundle-total-row" style={{ marginTop: '0.35rem' }}>
+                    <span style={{ color: 'var(--text-muted)', fontSize: '0.86rem' }}>+ Monthly Maintenance</span>
+                    <strong style={{ fontFamily: 'var(--font-mono)', color: 'var(--green-400)' }}>
+                      ₹{bundleSummary.monthlyTotal.toLocaleString('en-IN')} /Mo
                     </strong>
                   </div>
                 )}

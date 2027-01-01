@@ -25,7 +25,7 @@ export default function PhotoAlbum3D({ onInspect }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
           <BookOpen size={18} color="var(--gold-300)" aria-hidden="true" />
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--cyan-300)' }}>
-            LIVE 3D PHOTO ALBUM DEMO · {activeIndex + 1} / {ALBUM_PAGES.length}
+            LIVE 3D PHOTO ALBUM (5 / 10 / 15 PAGES) · {activeIndex + 1} / {ALBUM_PAGES.length}
           </span>
         </div>
 
@@ -40,14 +40,13 @@ export default function PhotoAlbum3D({ onInspect }) {
           </button>
           <Link
             className="btn btn--gold btn--sm"
-            to="/contact?service=Interactive%203D%20Digital%20Photo%20Album&plan=Essential%20Album%20(25%20Photos%20%C2%B7%203D%20Flip)%20(%E2%82%B92%2C499%20%2FAlbum)"
+            to="/contact?service=Interactive%203D%20Digital%20Photo%20Album%20(5%20%2F%2010%20%2F%2015%20Pages)&plan=5-Page%203D%20Photo%20Album%20(%E2%82%B92%2C499%20%2FAlbum)"
           >
-            Order Your 3D Album (₹2,499+) →
+            Order 5/10/15-Pg Album (₹2,499+) →
           </Link>
         </div>
       </div>
 
-      {/* 3D Coverflow / Flip Stage */}
       <div className="album-3d-stage" aria-label="Interactive 3D Photo Album Pages">
         <button
           type="button"
@@ -98,7 +97,6 @@ export default function PhotoAlbum3D({ onInspect }) {
         </button>
       </div>
 
-      {/* Controls & Chapter Dots */}
       <div className="album-3d-controls">
         <button
           type="button"

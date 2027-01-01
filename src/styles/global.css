@@ -1670,6 +1670,54 @@ textarea {
   border-color: var(--gold-300);
 }
 
+/* Competitor Comparison Table */
+.compare-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+  font-size: 0.9rem;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 0.95rem 1.15rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.compare-table th {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cyan-300);
+  background: rgba(6, 9, 19, 0.75);
+}
+
+.compare-table tr:last-child td {
+  border-bottom: none;
+}
+
+.competitor-strike {
+  color: var(--text-soft);
+  text-decoration: line-through;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+}
+
+.our-price-highlight {
+  color: var(--gold-300);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
 /* Admin Vault */
 .admin-vault {
   background: var(--bg-card);

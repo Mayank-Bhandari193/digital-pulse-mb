@@ -46,7 +46,7 @@ export default function Footer() {
               </span>
             </Link>
             <p style={{ marginTop: '1rem', fontSize: '0.9rem', color: 'var(--text-muted)', maxWidth: '36ch' }}>
-              {STUDIO_INFO.tagline}. Full-Stack MERN web engineering, responsive business sites, AI reels, graphic design &amp; SEO growth systems.
+              {STUDIO_INFO.tagline}. 3D Animation Websites, Advanced MERN Web Apps, 3D Photo Albums, Advanced Logo Sets &amp; SEO growth systems.
             </p>
           </div>
 
@@ -54,7 +54,7 @@ export default function Footer() {
             <h4>Navigation</h4>
             <ul className="footer-links">
               <li><Link to="/">Home</Link></li>
-              <li><Link to="/projects">MERN Projects</Link></li>
+              <li><Link to="/projects">MERN Projects &amp; Album</Link></li>
               <li><Link to="/services">Services &amp; Pricing</Link></li>
               <li><Link to="/about">About Mayank</Link></li>
               <li><Link to="/photoshoot">Photoshoot</Link></li>
@@ -66,12 +66,12 @@ export default function Footer() {
           <div className="footer-col">
             <h4>Packages</h4>
             <ul className="footer-links">
-              <li><Link to="/services#website-plans">Websites (₹5,999–₹11,499)</Link></li>
-              <li><Link to="/services#weekly-packages">Graphic Posts (₹449+/Wk)</Link></li>
-              <li><Link to="/services#weekly-packages">AI Reels (₹699+/Wk)</Link></li>
-              <li><Link to="/services#weekly-packages">Product Editing (₹749+/Wk)</Link></li>
-              <li><Link to="/services#weekly-packages">SEO &amp; Schedule (₹849+/Wk)</Link></li>
-              <li><Link to="/services#weekly-packages">Logo Sets (₹1,499+)</Link></li>
+              <li><Link to="/services#website-plans">3D Animation Web (₹1,00,000)</Link></li>
+              <li><Link to="/services#website-plans">MERN Web App (₹49,999+)</Link></li>
+              <li><Link to="/services#website-plans">Business Sites (₹14,999+)</Link></li>
+              <li><Link to="/services#weekly-packages">Advanced Logos (5 / 10 Set)</Link></li>
+              <li><Link to="/services#weekly-packages">3D Album (5 / 10 / 15 Pg)</Link></li>
+              <li><Link to="/services#extra-addons">Maintenance, Hosting &amp; Leads</Link></li>
             </ul>
           </div>
 

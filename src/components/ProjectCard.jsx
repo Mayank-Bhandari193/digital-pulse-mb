@@ -1,6 +1,6 @@
-import { ExternalLink, Github } from 'lucide-react';
+import { ExternalLink, Lock, Unlock } from 'lucide-react';
 
-export default function ProjectCard({ project, onPreview }) {
+export default function ProjectCard({ project, onPreview, onRequestCode, isCodeUnlocked }) {
   return (
     <article className="glass-card">
       <div>
@@ -39,14 +39,15 @@ export default function ProjectCard({ project, onPreview }) {
       </div>
 
       <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-        <a
+        <button
           className="btn btn--outline btn--sm"
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
+          type="button"
+          onClick={() => onRequestCode(project)}
         >
-          <Github size={15} /> View Code
-        </a>
+          {isCodeUnlocked ? <Unlock size={15} color="var(--green-400)" /> : <Lock size={15} color="var(--gold-300)" />}
+          {isCodeUnlocked ? 'Open Repo' : 'View Code (Locked)'}
+        </button>
+
         <button
           className="btn btn--cyan btn--sm"
           type="button"

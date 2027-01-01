@@ -32,34 +32,34 @@ export const LIVE_BAR_PLANS = [
     plan: '3D Animation Website (₹1,00,000)'
   },
   {
-    label: 'Interactive 3D Digital Photo Album (QR + Music)',
-    price: '₹2,499+ /Album',
-    service: 'Interactive 3D Digital Photo Album',
-    plan: 'Essential Album (25 Photos · 3D Flip) (₹2,499 /Album)'
-  },
-  {
-    label: 'Responsive Business & MERN Websites (Vercel Ready)',
-    price: '₹5,999 – ₹11,499',
+    label: 'Advanced MERN Stack Website (MongoDB + Express + React)',
+    price: '₹49,999',
     service: 'Website Design, GMB & SEO Setup',
-    plan: '5 Page Dynamic MERN Website (₹11,499)'
+    plan: 'Advanced MERN Stack Website (₹49,999)'
   },
   {
-    label: 'Creative Add-Ons — 3D E-Invites, QR Menus & Lookbooks',
-    price: '₹999+ /Pack',
-    service: 'Creative Add-Ons — E-Invites, QR Menu & Lookbooks',
-    plan: 'Digital E-Invite / Motion Card (₹999 /Invite)'
+    label: 'Interactive 3D Photo Album (5 / 10 / 15 Pages)',
+    price: '₹2,499 – ₹6,999',
+    service: 'Interactive 3D Digital Photo Album (5 / 10 / 15 Pages)',
+    plan: '5-Page 3D Photo Album (₹2,499 /Album)'
   },
   {
-    label: 'Graphic Design — 3 Posts / Week (Weekly Delivery)',
-    price: '₹449 /Week',
-    service: 'Graphic Design — Weekly Social Media Posts',
-    plan: '3 Posts / Week (₹449 /Week)'
+    label: 'Advanced Level Logo Sets (5 Set / 10 Set)',
+    price: '₹3,999 / ₹6,999',
+    service: 'Advanced Level Logo Sets (5 Set / 10 Set)',
+    plan: '5 Advanced Logo Set (₹3,999 /Set)'
   },
   {
-    label: 'AI Reels & 3D Motion Shorts — 1 Reel / Week',
-    price: '₹699 /Week',
-    service: 'AI Reels & 3D Motion Shorts — Weekly Retainers',
-    plan: '1 AI Reel / Week (₹699 /Week)'
+    label: 'SEO Strategy & Weekly Schedule (3 / 5 / 7 Sets)',
+    price: '₹999+ /Week',
+    service: 'SEO Strategy & Weekly Content Schedule',
+    plan: '3 SEO Content Sets / Week (₹999 /Week)'
+  },
+  {
+    label: 'AI Reels & 3D Motion Videos — Weekly Packs',
+    price: '₹799+ /Week',
+    service: 'AI Reels & 3D Motion Video Creation',
+    plan: '1 AI Reel / Video per Week (₹799 /Week)'
   }
 ];
 
@@ -73,7 +73,6 @@ export const ENGINEERING_PROJECTS = [
       'Interactive 3D particle canvas, draggable 3D studio cube, 3D page-flip Photo Album demo, Express + MongoDB REST API & live bundle estimator deployed on Vercel.',
     stack: ['MongoDB', 'Express.js', 'React 19', 'Node.js', '3D Canvas/CSS', 'Vercel'],
     image: '/assets/img/samples/web-landing-sample.jpg',
-    github: 'https://github.com/Mayank-Bhandari193/digital-pulse-mb',
     highlight: 'Flagship 3D Studio'
   },
   {
@@ -85,7 +84,6 @@ export const ENGINEERING_PROJECTS = [
       'Multi-tenant platform consolidating support tickets, reviews & surveys with AI sentiment/intent classification, real-time analytics, RAG-based Ask LOOP & Voice-of-Customer reports.',
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Groq LLM', 'RAG'],
     image: '/assets/img/samples/web-apps-sample.jpg',
-    github: 'https://github.com/Mayank-Bhandari193/loop11',
     highlight: 'Built at Zidio (Team Leader)'
   },
   {
@@ -97,7 +95,6 @@ export const ENGINEERING_PROJECTS = [
       'Multi-section organization web platform with dynamic initiative galleries, content management dashboard, and responsive layouts built for real-world deployment.',
     stack: ['React', 'Next.js', 'Admin CMS', 'Responsive UI', 'Vercel'],
     image: '/assets/img/samples/sparroweye-website.jpg',
-    github: 'https://github.com/Mayank-Bhandari193/trust-group-foundation-option3',
     highlight: 'Production CMS Build'
   },
   {
@@ -109,76 +106,75 @@ export const ENGINEERING_PROJECTS = [
       'Full-stack MERN web application implementing RESTful CRUD APIs, MongoDB schemas, modular React UI components, and clean client-server separation.',
     stack: ['MongoDB', 'Express.js', 'React', 'Node.js', 'REST API'],
     image: '/assets/img/samples/sparroweye-redesign.jpg',
-    github: 'https://github.com/Mayank-Bhandari193/bookStoreApp',
     highlight: 'MERN Architecture'
   }
 ];
 
 export const ALBUM_PAGES = [
   {
-    chapter: 'Chapter 01 · Flagship Web',
+    chapter: 'Page 01 · Flagship 3D Web',
     title: '3D Brand & Studio Experiences',
     caption: 'Interactive landing pages, 3D motion hero scenes & high-conversion layouts engineered for modern founders.',
     tag: '₹1,00,000 Flagship 3D',
     image: '/assets/img/samples/web-landing-sample.jpg'
   },
   {
-    chapter: 'Chapter 02 · SaaS & Dashboards',
-    title: 'MERN & AI Application UI',
-    caption: 'Clean analytics dashboards, multi-tenant platforms & responsive web apps deployed on Vercel.',
-    tag: 'MERN Stack',
+    chapter: 'Page 02 · MERN Platforms',
+    title: 'Full-Stack Dashboards & SaaS',
+    caption: 'Clean analytics dashboards, MongoDB + Express APIs & scalable web apps deployed on Vercel.',
+    tag: '₹49,999 MERN Build',
     image: '/assets/img/samples/web-apps-sample.jpg'
   },
   {
-    chapter: 'Chapter 03 · Product Studio',
+    chapter: 'Page 03 · Product Studio',
     title: 'E-Commerce Catalog Retouching',
     caption: 'Studio lighting, pure background cutouts & marketplace polish for Amazon, Flipkart and D2C brands.',
     tag: '₹749+/Wk',
     image: '/assets/img/samples/prod-headphones-after.jpg'
   },
   {
-    chapter: 'Chapter 04 · Luxury Watch',
+    chapter: 'Page 04 · Luxury Watch',
     title: 'Sharp Detail & Glare Control',
-    caption: 'Crisp product framing built for interactive 3D lookbooks and digital photo albums.',
-    tag: '3D Lookbook',
+    caption: 'Crisp product framing built for interactive 3D lookbooks and 5/10/15-page digital photo albums.',
+    tag: '5 / 10 / 15 Page Album',
     image: '/assets/img/samples/prod-watch-after.jpg'
   },
   {
-    chapter: 'Chapter 05 · Brand Posters',
-    title: 'Social & Campaign Visuals',
-    caption: 'High-contrast festival posters, course banners, and studio rate cards crafted for instant client clarity.',
-    tag: '₹449+/Wk',
-    image: '/assets/img/digital-pulse-2027-poster.jpg'
+    chapter: 'Page 05 · 3D Brand Growth',
+    title: 'Sparrow Eye Digital Strategy',
+    caption: 'High-impact 3D promotional visuals, web engineering & SEO roadmaps crafted for business growth.',
+    tag: 'SEO + Creative',
+    image: '/assets/img/samples/sparroweye-road.jpg'
   },
   {
-    chapter: 'Chapter 06 · Client Identity',
-    title: 'Sparrow Eye & Local Brand Growth',
-    caption: 'Cohesive digital marketing creatives, SEO strategies & web redesigns delivered week by week.',
-    tag: 'Design · Grow',
+    chapter: 'Page 06 · Client Web Design',
+    title: 'Responsive Multi-Page Systems',
+    caption: 'Custom business websites engineered around speed, mobile conversion & direct lead capture.',
+    tag: '₹14,999+ Websites',
     image: '/assets/img/samples/sparroweye-website.jpg'
   }
 ];
 
 export const CREATIVE_SAMPLES = [
   {
-    id: 'sample-poster-2027',
+    id: 'sample-sparrow-road',
     category: 'branding',
-    title: 'Digital Pulse MB — Studio Rate Card Poster',
-    desc: 'High-contrast promotional service matrix designed for WhatsApp & social campaigns.',
-    image: '/assets/img/digital-pulse-2027-poster.jpg'
+    title: 'Sparrow Eye — 3D Digital Growth Campaign',
+    desc: 'High-contrast 3D promotional visual highlighting web development, SEO & app engineering.',
+    image: '/assets/img/samples/sparroweye-road.jpg'
   },
   {
-    id: 'sample-flyer',
+    id: 'sample-sparrow-web',
     category: 'branding',
-    title: 'Digital Services Flyer — Growth Campaign',
-    desc: 'Conversion-focused service flyer highlighting websites, maintenance & AI video reels.',
-    image: '/assets/img/digital-pulse-flyer.jpg'
+    title: 'Custom Website Showcase Creative',
+    desc: 'Clean multi-device website presentation banner designed for B2B client pitches.',
+    image: '/assets/img/samples/sparroweye-website.jpg'
   },
   {
     id: 'sample-doctornest',
     category: 'posts',
-    title: 'DoctorNest Healthcare Social Creative',
-    desc: 'Clean healthcare promotional post crafted for patient trust and local reach.',
+    title: 'DoctorNest Healthcare Brand Layout',
+    desc: 'Clean healthcare visual & print-ready prescription layout built for clinical trust.',
     image: '/assets/img/samples/doctornest-flyer.jpg'
   },
   {
@@ -189,18 +185,18 @@ export const CREATIVE_SAMPLES = [
     image: '/assets/img/samples/itec-master-dm.jpg'
   },
   {
-    id: 'sample-prime-laptops',
-    category: 'catalog',
-    title: 'Prime Computers Product & Promo Visual',
-    desc: 'Tech hardware retail showcase banner designed for local & social promotions.',
-    image: '/assets/img/samples/prime-laptops.jpg'
+    id: 'sample-itec-vfx',
+    category: 'posts',
+    title: 'Video Editing, VFX & Animation Creative',
+    desc: 'Dynamic visual layout showcasing motion reels, VFX & creative production.',
+    image: '/assets/img/samples/itec-video-vfx.jpg'
   },
   {
-    id: 'sample-sparrow-road',
-    category: 'posts',
-    title: 'Sparrow Eye Brand Campaign Visual',
-    desc: 'Visual brand storytelling creative crafted for digital reach.',
-    image: '/assets/img/samples/sparroweye-road.jpg'
+    id: 'sample-prime-laptops',
+    category: 'catalog',
+    title: 'Prime Computers Hardware Showcase',
+    desc: 'Tech retail banner designed for local & social promotions with crisp product cutouts.',
+    image: '/assets/img/samples/prime-laptops.jpg'
   }
 ];
 
@@ -246,33 +242,33 @@ export const TECH_STACK_GROUPS = [
   },
   {
     title: 'AI, SEO & Creative',
-    items: ['Groq LLM & RAG', '3D Photo Albums', 'Technical SEO', 'Google Search Console', 'Graphic & Logo Sets', 'AI Reels & E-Invites']
+    items: ['Groq LLM & RAG', '3D Photo Albums', 'Advanced Logo Sets', 'Technical SEO', 'AI Reels & Motion', 'E-Invites & QR Menus']
   }
 ];
 
 export const HOME_FAQS = [
   {
-    q: 'What is included in the ₹1,00,000 3D Animation Website package?',
-    a: 'Our Flagship 3D Animation Website (₹1,00,000) includes custom interactive 3D scenes & particle backgrounds, smooth 60fps scroll choreography, an interactive 3D showcase/photo album, full MERN Stack backend (MongoDB + Express + Admin CMS), SEO optimization, and GitHub + Vercel production deployment.'
+    q: 'Why are your MERN & 3D Websites priced lower than big agencies while staying high quality?',
+    a: 'Traditional agencies charge ₹85,000–₹3,50,000+ due to heavy office & sales overhead. Working directly with Mayank Bhandari gets you clean MERN engineering (₹49,999) or a Flagship 3D Animation Website (₹1,00,000) with zero middlemen.'
   },
   {
-    q: 'How does the Interactive 3D Digital Photo Album (₹2,499+) work?',
-    a: 'Instead of heavy PDFs, we build a fast, mobile-friendly 3D page-flip digital photo album hosted online with a shareable link & QR code. Starting at ₹2,499 for 25 curated photos — perfect for weddings, anniversaries, birthdays, corporate events, or product lookbooks.'
+    q: 'Are Maintenance, Hosting, Domain & Lead Automation included in the build price?',
+    a: 'Build pricing covers UI/3D engineering, responsive development, and initial deployment. Website Maintenance (₹2,500–₹6,000/mo), Domain & Cloud Hosting, and advanced Lead/CRM/Ad Pixel integrations are billed separately according to exact client requirements.'
   },
   {
-    q: 'Do you also offer affordable starter websites and creative packs?',
-    a: 'Yes! Starter websites begin at ₹5,999 (1 Page), ₹8,499 (3 Page), and ₹11,499 (5 Page MERN). Creative minimum packs include Digital E-Invites (₹999), Smart QR Digital Menus/Bio Cards (₹1,999), Social Posts (₹449+/Wk), and AI Reels (₹699+/Wk).'
+    q: 'Why is "View Code" locked on the engineering project cards?',
+    a: 'To protect proprietary client architectures and source repositories from unauthorized scraping. Genuine clients and recruiters can unlock source previews using an access passcode or request instant access on WhatsApp.'
   },
   {
-    q: 'Are Domain, Hosting & Paid Ad Spend included in Website Plans?',
-    a: 'Website builds cover UI/3D engineering, responsive development, Vercel deployment setup, and on-page SEO. Custom domain registration, paid hosting upgrades, and paid ad spend are billed separately as per project requirements.'
+    q: 'How do the 5 / 10 / 15-Page 3D Digital Photo Albums work?',
+    a: 'Instead of heavy static PDFs, we craft an interactive 3D flipbook photo album (5 Pages ₹2,499 · 10 Pages ₹4,499 · 15 Pages ₹6,999) hosted live with a shareable QR link, optional background music & mobile swipe.'
+  },
+  {
+    q: 'What is included in the Advanced 5-Set & 10-Set Logo packages?',
+    a: 'Our 5 Advanced Logo Set (₹3,999) and 10 Advanced Logo Set (₹6,999) deliver original vector SVG/PDF/PNG files, dark/light lockups, brand typography, color codes, and 3D presentation mockups.'
   },
   {
     q: 'When does the Urgent Priority Charge (+25%) apply?',
-    a: 'Standard weekly & milestone delivery has zero rush fee. If you require expedited priority turnaround ahead of the standard schedule, a +25% urgent rush surcharge applies.'
-  },
-  {
-    q: 'How do inquiries work on this MERN website?',
-    a: 'Every form validates cleanly, saves directly to our Express + MongoDB API (/api/inquiries), and opens a formatted WhatsApp (+91 9354745077) message for immediate discussion.'
+    a: 'Standard sprint delivery has zero rush fee. If a client needs expedited priority turnaround ahead of regular timelines, a +25% urgent surcharge applies.'
   }
 ];

@@ -5,11 +5,22 @@ import SectionHeader from '../components/SectionHeader';
 import ProjectCard from '../components/ProjectCard';
 import PhotoAlbum3D from '../components/PhotoAlbum3D';
 import LightboxModal from '../components/LightboxModal';
+import CodeAccessModal from '../components/CodeAccessModal';
 
 export default function ProjectsPage() {
   const [devFilter, setDevFilter] = useState('all');
   const [designFilter, setDesignFilter] = useState('all');
   const [previewItem, setPreviewItem] = useState(null);
+  const [codeProject, setCodeProject] = useState(null);
+  const [unlockedRepos, setUnlockedRepos] = useState(null);
+
+  const handleRequestCode = (project) => {
+    if (unlockedRepos?.[project.id]) {
+      window.open(unlockedRepos[project.id], '_blank', 'noopener,noreferrer');
+      return;
+    }
+    setCodeProject(project);
+  };
 
   const visibleProjects =
     devFilter === 'all'
@@ -28,12 +39,12 @@ export default function ProjectsPage() {
           <div className="breadcrumb">
             <Link to="/">Home</Link> <span>/</span> <span>Projects &amp; 3D Album</span>
           </div>
-          <span className="eyebrow">Shipped Work · GitHub &amp; Vercel</span>
+          <span className="eyebrow">Shipped Work · Protected Repositories</span>
           <h1>
             3D Experiences, <span className="text-gradient">MERN &amp; Creative Portfolio</span>
           </h1>
           <p>
-            Explore Mayank Bhandari’s interactive 3D Photo Album demo, full-stack MERN/Next.js applications, and real client brand creatives.
+            Explore Mayank Bhandari’s interactive 5/10/15-page 3D Photo Album demo, full-stack MERN/Next.js applications (with passcode-locked View Code), and clean client brand visuals.
           </p>
         </div>
       </section>
@@ -44,8 +55,8 @@ export default function ProjectsPage() {
             eyebrow="Interactive Demo"
             gold
             center
-            title="3D Digital Photo Album Showcase"
-            subtitle="Experience our ₹2,499+ interactive 3D flipbook album — customizable for weddings, events, and brand lookbooks."
+            title="3D Digital Photo Album Showcase (5 / 10 / 15 Pages)"
+            subtitle="Experience our ₹2,499–₹6,999 interactive 3D flipbook album — customizable for weddings, events, and brand lookbooks."
           />
           <PhotoAlbum3D onInspect={setPreviewItem} />
         </div>
@@ -55,10 +66,10 @@ export default function ProjectsPage() {
         <div className="container">
           <div className="filter-bar">
             <SectionHeader
-              eyebrow="Full-Stack &amp; MERN"
+              eyebrow="Full-Stack &amp; MERN · Code Locked"
               gold
               title="Software Engineering Projects"
-              subtitle="Clean modular codebases hosted on GitHub and architected for Vercel."
+              subtitle="Inspect UI previews freely; click View Code (Locked) to unlock with passcode or request access."
             />
             <div className="filter-pills" role="group" aria-label="Filter software projects">
               {[
@@ -84,6 +95,8 @@ export default function ProjectsPage() {
                 key={project.id}
                 project={project}
                 onPreview={setPreviewItem}
+                onRequestCode={handleRequestCode}
+                isCodeUnlocked={Boolean(unlockedRepos?.[project.id])}
               />
             ))}
           </div>
@@ -95,14 +108,14 @@ export default function ProjectsPage() {
           <div className="filter-bar">
             <SectionHeader
               eyebrow="Visual &amp; Brand Design"
-              title="Client Creatives &amp; Studio Flyers"
-              subtitle="Click any creative below to inspect it at full resolution."
+              title="Client Creatives &amp; Brand Showcase"
+              subtitle="Clean client campaign graphics — click any card to inspect full resolution."
             />
             <div className="filter-pills" role="group" aria-label="Filter creative samples">
               {[
                 { key: 'all', label: 'All Creatives' },
-                { key: 'branding', label: 'Studio Posters' },
-                { key: 'posts', label: 'Social Posts' },
+                { key: 'branding', label: 'Brand & Web' },
+                { key: 'posts', label: 'Social & Flyers' },
                 { key: 'catalog', label: 'Product / Tech' }
               ].map((tab) => (
                 <button
@@ -139,6 +152,12 @@ export default function ProjectsPage() {
       </section>
 
       <LightboxModal item={previewItem} onClose={() => setPreviewItem(null)} />
+      <CodeAccessModal
+        project={codeProject}
+        unlockedRepos={unlockedRepos}
+        onUnlockSuccess={(repos) => setUnlockedRepos(repos)}
+        onClose={() => setCodeProject(null)}
+      />
     </>
   );
 }

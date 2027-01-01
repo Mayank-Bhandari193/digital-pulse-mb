@@ -26,9 +26,20 @@ import SectionHeader from '../components/SectionHeader';
 import ProjectCard from '../components/ProjectCard';
 import BeforeAfterSlider from '../components/BeforeAfterSlider';
 import LightboxModal from '../components/LightboxModal';
+import CodeAccessModal from '../components/CodeAccessModal';
 
 export default function HomePage() {
   const [previewItem, setPreviewItem] = useState(null);
+  const [codeProject, setCodeProject] = useState(null);
+  const [unlockedRepos, setUnlockedRepos] = useState(null);
+
+  const handleRequestCode = (project) => {
+    if (unlockedRepos?.[project.id]) {
+      window.open(unlockedRepos[project.id], '_blank', 'noopener,noreferrer');
+      return;
+    }
+    setCodeProject(project);
+  };
 
   return (
     <>
@@ -39,33 +50,35 @@ export default function HomePage() {
           <div>
             <span className="eyebrow">
               <span className="live-dot" aria-hidden="true" />
-              3D Web &amp; MERN Studio · New Delhi
+              3D Web &amp; Advanced MERN Studio · New Delhi
             </span>
 
             <h1 className="hero-title">
-              Interactive <span className="text-gradient">3D Animation Websites</span> &amp; MERN Craft
+              Interactive <span className="text-gradient">3D Animation Websites</span> &amp; MERN Engineering
             </h1>
 
             <p className="hero-lead">
               Hi, I’m <strong>Mayank Bhandari</strong> (MCA, Full-Stack &amp; 3D Creative Lead) — founder of{' '}
-              <strong>{STUDIO_INFO.brand}</strong>. From bespoke{' '}
-              <strong>3D Animation Websites (₹1,00,000)</strong> and{' '}
-              <strong>MERN Business Sites (₹5,999–₹11,499)</strong> to{' '}
-              <strong>3D Digital Photo Albums (₹2,499+)</strong>, E-Invites (₹999+) &amp; weekly creative packs.
+              <strong>{STUDIO_INFO.brand}</strong>. We engineer flagship{' '}
+              <strong>3D Animation Websites (₹1,00,000)</strong>,{' '}
+              <strong>Advanced MERN Web Apps (₹49,999+)</strong>,{' '}
+              <strong>Business Sites (₹14,999+)</strong>,{' '}
+              <strong>5/10/15-Page 3D Photo Albums (₹2,499+)</strong> &amp;{' '}
+              <strong>Advanced Logo Sets (₹3,999+)</strong>.
             </p>
 
             <div className="hero-cta">
               <Link className="btn btn--gold" to="/services#website-plans">
-                Explore 3D &amp; Web Plans →
+                Explore Plans &amp; Competitor Rates →
               </Link>
               <Link className="btn btn--outline" to="/projects">
-                View Projects &amp; Album
+                View Projects &amp; 3D Album
               </Link>
               <a
                 className="btn btn--whatsapp"
                 href={buildWhatsAppLink(
                   STUDIO_INFO.waClientNumber,
-                  'Hi Mayank! I visited your 3D & MERN studio website and want to discuss a project.'
+                  'Hi Mayank! I visited The Digital Pulse MB and want to discuss a website or creative project.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -76,10 +89,10 @@ export default function HomePage() {
 
             <div className="hero-pillars" aria-label="Core stack and studio highlights">
               <span className="pillar-chip"><span className="dot" />3D Websites ₹1,00,000</span>
-              <span className="pillar-chip"><span className="dot" />3D Photo Album ₹2,499+</span>
-              <span className="pillar-chip"><span className="dot" />MERN Sites ₹5,999+</span>
-              <span className="pillar-chip"><span className="dot" />E-Invites &amp; QR ₹999+</span>
-              <span className="pillar-chip"><span className="dot" />Posts ₹449+/Wk</span>
+              <span className="pillar-chip"><span className="dot" />MERN Stack ₹49,999+</span>
+              <span className="pillar-chip"><span className="dot" />3D Album 5/10/15 Pg</span>
+              <span className="pillar-chip"><span className="dot" />Advanced Logos 5/10 Set</span>
+              <span className="pillar-chip"><span className="dot" />SEO &amp; AI Reels</span>
             </div>
           </div>
 
@@ -133,7 +146,7 @@ export default function HomePage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Github size={15} /> GitHub
+                <Github size={15} /> GitHub Profile
               </a>
               <a
                 className="btn btn--linkedin btn--sm"
@@ -156,7 +169,7 @@ export default function HomePage() {
             <div className="icon-box" aria-hidden="true"><Code2 size={20} /></div>
             <div>
               <span className="trust-value">3D &amp; MERN Stack</span>
-              <span className="trust-label">Interactive 3D + React &amp; Express</span>
+              <span className="trust-label">MongoDB · Express · React · Node</span>
             </div>
           </div>
           <div className="trust-item">
@@ -176,8 +189,8 @@ export default function HomePage() {
           <div className="trust-item">
             <div className="icon-box icon-box--gold" aria-hidden="true"><Globe size={20} /></div>
             <div>
-              <span className="trust-value">Delhi NCR &amp; Remote</span>
-              <span className="trust-label">GitHub + Vercel live hosting</span>
+              <span className="trust-value">35–50% Below Agencies</span>
+              <span className="trust-label">Direct engineer pricing + Vercel</span>
             </div>
           </div>
         </div>
@@ -187,26 +200,26 @@ export default function HomePage() {
       <section className="section" id="photo-album-3d">
         <div className="container">
           <SectionHeader
-            eyebrow="Interactive 3D Photo Album"
+            eyebrow="Interactive 3D Photo Album (5 / 10 / 15 Pages)"
             gold
             center
             title="Live 3D Digital Photo Album Experience"
-            subtitle="Flip through chapters in 3D space. Order a custom 3D Wedding, Event, or Brand Lookbook Album starting at just ₹2,499 with QR sharing."
+            subtitle="Flip through pages in 3D space. Order a 5-Page (₹2,499), 10-Page (₹4,499), or 15-Page (₹6,999) 3D Album with QR code & music."
           />
 
           <PhotoAlbum3D onInspect={setPreviewItem} />
         </div>
       </section>
 
-      {/* Website Design & 3D Flagship Plans */}
+      {/* High-Profit Website & 3D Flagship Plans */}
       <section className="section section--surface" id="website-plans">
         <div className="container">
           <SectionHeader
-            eyebrow="Website &amp; 3D Engineering"
+            eyebrow="Website &amp; MERN Engineering"
             gold
             center
-            title="Website Design &amp; ₹1L Flagship 3D Plans"
-            subtitle="From lean ₹5,999 starter landing pages to our ₹1,00,000 Flagship 3D Animation Website — clean MERN code deployed on Vercel."
+            title="High-Value Website &amp; ₹1L Flagship 3D Plans"
+            subtitle="Compare against typical market agency rates — engineered for maximum ROI, speed, and client trust."
           />
 
           <div className="web-plans-grid">
@@ -224,8 +237,11 @@ export default function HomePage() {
                     <span className="card-tag">{plan.tag}</span>
                   </div>
                   <h3>{plan.title}</h3>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>{plan.summary}</p>
-                  <div className="web-plan-price-row">
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>{plan.summary}</p>
+                  <div style={{ marginTop: '0.85rem' }}>
+                    <span className="competitor-strike">Agency Rate: {plan.competitorPrice}</span>
+                  </div>
+                  <div className="web-plan-price-row" style={{ marginTop: '0.2rem' }}>
                     <span className="web-plan-price">{plan.displayPrice}</span>
                     <span className="web-plan-cycle">{plan.cycle}</span>
                   </div>
@@ -243,7 +259,7 @@ export default function HomePage() {
                   className={`btn ${plan.popular ? 'btn--gold' : 'btn--outline'}`}
                   to={`/contact?service=${encodeURIComponent('Website Design, GMB & SEO Setup')}&plan=${encodeURIComponent(`${plan.title} (${plan.displayPrice})`)}`}
                 >
-                  Book {plan.title} →
+                  Book {plan.title.split('(')[0].trim()} →
                 </Link>
               </article>
             ))}
@@ -251,23 +267,23 @@ export default function HomePage() {
 
           <div className="web-plan-note">
             <span>
-              <strong>Note:</strong> Domain registration, paid hosting upgrades &amp; ad spend are billed separately as per project scope. Urgent priority rush (+25%) applicable.
+              <strong>Extra Add-Ons (As Per Client Requirement):</strong> Website Maintenance (₹2,500–₹6,000/Mo), Domain &amp; Cloud Hosting, and Lead Capture/CRM/Ad Tracking (₹3,500+) are billed separately.
             </span>
-            <Link className="btn btn--outline btn--sm" to="/services#bundle-builder">
-              Open Bundle Estimator →
+            <Link className="btn btn--outline btn--sm" to="/services#competitor-comparison">
+              See Competitor Comparison →
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Featured Engineering Projects */}
+      {/* Featured Engineering Projects with Locked View Code */}
       <section className="section" id="featured-projects">
         <div className="container">
           <SectionHeader
-            eyebrow="Selected Engineering Work"
+            eyebrow="Selected Engineering Work · Protected Source"
             center
             title="Real Full-Stack &amp; MERN Projects"
-            subtitle="Production applications built with React, Next.js, Node.js, Express, MongoDB & PostgreSQL."
+            subtitle="Inspect UI previews freely; source repositories are passcode-locked for client & IP protection."
           />
 
           <div className="grid-2">
@@ -276,6 +292,8 @@ export default function HomePage() {
                 key={project.id}
                 project={project}
                 onPreview={setPreviewItem}
+                onRequestCode={handleRequestCode}
+                isCodeUnlocked={Boolean(unlockedRepos?.[project.id])}
               />
             ))}
           </div>
@@ -288,15 +306,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Creative Packs, Photo Albums & Weekly Services */}
+      {/* Advanced Logo Sets, 3D Photo Albums, SEO & AI Reels */}
       <section className="section section--surface" id="weekly-packages">
         <div className="container">
           <SectionHeader
-            eyebrow="Photo Albums · Creative Packs · Retainers"
+            eyebrow="Advanced Logos · 3D Albums · SEO · AI Reels"
             gold
             center
-            title="Profitable Creative &amp; Weekly Growth Packages"
-            subtitle="High-value minimum pricing designed for real client ROI — from 3D Photo Albums (₹2,499+) & E-Invites (₹999+) to Weekly Social Posts (₹449+/Wk)."
+            title="Profitable Creative &amp; Growth Packages"
+            subtitle="High-craft branding, 5/10/15-page 3D Photo Albums, keyword SEO & AI Reels priced transparently."
           />
 
           <div className="grid-3">
@@ -367,7 +385,7 @@ export default function HomePage() {
               title="Studio Headphones Cleanup"
               description="Background removal, natural floor shadow & color balancing."
               ctaLabel="Book 5 Images ₹749/Wk →"
-              ctaTo="/contact?service=Image%20%26%20Product%20Image%20Editing%20%E2%80%94%20Weekly%20Catalog%20Sets&plan=5%20Images%20%2F%20Week%20(%E2%82%B9749%20%2FWeek)"
+              ctaTo="/contact?service=Image%20%26%20Product%20Editing%20%E2%80%94%20Weekly%20Catalog%20Sets&plan=5%20Images%20%2F%20Week%20(%E2%82%B9749%20%2FWeek)"
             />
             <BeforeAfterSlider
               beforeImg="/assets/img/samples/prod-watch-before.jpg"
@@ -377,34 +395,29 @@ export default function HomePage() {
               title="Smartwatch Marketplace Polish"
               description="Glare reduction, crisp edge retouching & clean backdrop."
               ctaLabel="Book 10 Images ₹1,349/Wk →"
-              ctaTo="/contact?service=Image%20%26%20Product%20Image%20Editing%20%E2%80%94%20Weekly%20Catalog%20Sets&plan=10%20Images%20%2F%20Week%20(%E2%82%B91%2C349%20%2FWeek)"
+              ctaTo="/contact?service=Image%20%26%20Product%20Editing%20%E2%80%94%20Weekly%20Catalog%20Sets&plan=10%20Images%20%2F%20Week%20(%E2%82%B91%2C349%20%2FWeek)"
             />
           </div>
         </div>
       </section>
 
-      {/* Process */}
-      <section className="section section--surface">
+      {/* Extra Charges: Maintenance, Hosting & Lead Automation */}
+      <section className="section section--surface" id="extra-addons">
         <div className="container">
           <SectionHeader
-            eyebrow="How We Work"
+            eyebrow="Add-On Infrastructure (Extra As Required)"
             gold
-            title="Neat Code. 3D Polish. Fast Delivery."
-            subtitle="A practical 4-step sprint workflow built for startups, local brands, and growing businesses."
+            title="Website Maintenance, Hosting &amp; Lead Capture"
+            subtitle="Clear add-on pricing scaled strictly to your business requirements — zero hidden costs."
           />
 
           <div className="grid-4">
-            {[
-              { step: '01', title: 'Discovery', desc: 'Pick a 3D website, Photo Album, or weekly package via call or WhatsApp.' },
-              { step: '02', title: '3D & Architecture', desc: 'We align on visual story, 3D motion, database schema or weekly content plan.' },
-              { step: '03', title: 'Engineering', desc: 'Clean modular React, Express & 3D assets crafted with mobile-first QA.' },
-              { step: '04', title: 'Launch on Vercel', desc: 'GitHub push, Vercel deployment, QR album link & dedicated ongoing support.' }
-            ].map((item) => (
-              <div className="glass-card" key={item.step}>
+            {PACKAGE_CATALOG.extraCharges.map((item) => (
+              <div className="glass-card" key={item.title}>
                 <div>
-                  <span className="step-badge">{item.step}</span>
+                  <span className="step-badge">{item.price}</span>
                   <h3>{item.title}</h3>
-                  <p>{item.desc}</p>
+                  <p>{item.detail}</p>
                 </div>
               </div>
             ))}
@@ -419,7 +432,7 @@ export default function HomePage() {
             eyebrow="Questions &amp; Answers"
             center
             title="Everything Clear Before You Start"
-            subtitle="Transparent answers on our ₹1,00,000 3D Animation Website, 3D Photo Albums & creative packages."
+            subtitle="Transparent answers on our ₹1,00,000 3D Website, ₹49,999 MERN Web App, Maintenance & Locked Source Code."
           />
 
           <div className="faq-grid">
@@ -441,7 +454,7 @@ export default function HomePage() {
               <span className="eyebrow eyebrow--gold">
                 <Sparkles size={13} /> Let’s Build Together
               </span>
-              <h2>Ready for Your 3D Website, Photo Album or Weekly Plan?</h2>
+              <h2>Ready for Your 3D Website, MERN App or Photo Album?</h2>
               <p>
                 Call <strong>{STUDIO_INFO.phoneCall}</strong>, chat on WhatsApp (<strong>{STUDIO_INFO.waClientDisplay}</strong>), or book online.
               </p>
@@ -454,7 +467,7 @@ export default function HomePage() {
                 className="btn btn--whatsapp"
                 href={buildWhatsAppLink(
                   STUDIO_INFO.waClientNumber,
-                  'Hi Mayank! I want to discuss a 3D website, photo album, or creative package.'
+                  'Hi Mayank! I want to discuss a 3D website, MERN build, photo album, or logo set.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -467,6 +480,12 @@ export default function HomePage() {
       </section>
 
       <LightboxModal item={previewItem} onClose={() => setPreviewItem(null)} />
+      <CodeAccessModal
+        project={codeProject}
+        unlockedRepos={unlockedRepos}
+        onUnlockSuccess={(repos) => setUnlockedRepos(repos)}
+        onClose={() => setCodeProject(null)}
+      />
     </>
   );
 }

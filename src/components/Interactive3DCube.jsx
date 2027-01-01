@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 
 const FACES = [
   { cls: 'front', title: '3D Websites', sub: '₹1,00,000' },
-  { cls: 'right', title: 'Photo Album', sub: '₹2,499+' },
-  { cls: 'back', title: 'MERN Stack', sub: '₹11,499' },
-  { cls: 'left', title: 'AI Reels', sub: '₹699+ /Wk' },
-  { cls: 'top', title: 'Social Posts', sub: '₹449+ /Wk' },
-  { cls: 'bottom', title: 'E-Invites & QR', sub: '₹999+' }
+  { cls: 'right', title: 'MERN Stack', sub: '₹49,999+' },
+  { cls: 'back', title: 'Photo Album', sub: '5 / 10 / 15 Pg' },
+  { cls: 'left', title: 'Logo Sets', sub: '5 & 10 Set' },
+  { cls: 'top', title: 'AI Reels', sub: '₹799+ /Wk' },
+  { cls: 'bottom', title: 'SEO Growth', sub: '₹999+ /Wk' }
 ];
 
 export default function Interactive3DCube() {
@@ -86,7 +86,7 @@ export default function Interactive3DCube() {
           Drag to Spin 3D Studio Cube
         </strong>
         <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
-          Preview our ₹1L 3D Flagship, Photo Albums &amp; MERN packages in 3D space.
+          Explore ₹1L 3D Flagship, ₹49,999 MERN, Photo Albums &amp; Advanced Logo Sets.
         </p>
       </div>
     </div>
